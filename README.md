@@ -26,8 +26,11 @@ Devpost; the build dates fall inside the submission period of each). See
 
 In Spain a public body can award a *contrato menor* (minor contract) directly, with no tender, if its estimated
 value is below €15,000 for services and supplies or €40,000 for works, VAT excluded (Ley 9/2017, art. 118).
-Splitting a contract to stay under the limit is forbidden (art. 99.2), but nobody watches the distribution of
-amounts: Spain's own procurement supervisor has said it lacks aggregated data on minor contracts.
+Splitting a contract to stay under the limit is forbidden (art. 99.2), but it is hard to see contract by contract.
+Spain's independent procurement supervisor (OIReScon) wrote in its 2025 annual supervision report that
+there is no aggregated data on minor contracting in the public sector, "so it cannot be analysed systematically"
+([executive summary, page 7, in Spanish](https://www.hacienda.gob.es/RSC/OIReScon/informe-anual-supervision-2025/ias2025-resumen-ejecutivo-es.pdf); my translation).
+This project does not fill that gap: it covers only the bodies that publish on the national platform.
 
 When amounts pile up just under a threshold ("bunching"), the threshold is shaping how prices are set or how
 contracts are defined. It is a known red flag used by auditors and economists. **It is not proof of wrongdoing.**
@@ -102,7 +105,7 @@ All counts below come from `resultados/cifras.json` and `resultados/explicacione
   fail for more than one reason). 314 of the 893 flagged pages passed first time in both languages.
 - **Where the model still fails.** After three failed drafts the page gets a fixed template, labelled as such:
   166 of the 1,786 texts (37 in Spanish, 129 in English). The 4B model is clearly weaker in English.
-- **Statistics.** 52 automated tests, including simulations of the interval's coverage and of the false-positive
+- **Statistics.** 53 automated tests, including simulations of the interval's coverage and of the false-positive
   rate; an independent recount in plain SQL (`python -m allimite.check`) that must match the published figures;
   the fake-limit sweep and the by-year and by-month checks described above.
 - **Website.** Checked in a headless browser (Playwright) in Spanish and English, at desktop width and at 390 px,
@@ -134,7 +137,7 @@ the data are entered by each body and contain errors; only bodies hosted on the 
 ```bash
 pip install -r requirements.txt
 python -m allimite todo      # download (1.1 GB) → SQLite → analysis → explanations → site data
-python -m pytest             # 52 tests: parser, bin edges, interval coverage, false-positive rate, verifier
+python -m pytest             # 53 tests: parser, bin edges, interval coverage, false-positive rate, verifier
 python -m allimite.check     # recounts the national figures with independent SQL and compares
 python -m allimite servir    # http://127.0.0.1:8000
 ```

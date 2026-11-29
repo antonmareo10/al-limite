@@ -22,9 +22,12 @@
       foot_3: "Proyecto de estudiante de Antonio González Fernández, hecho el 15 y 16 de noviembre de 2026 para hackatones. Código con licencia MIT:",
       foot_code: "código y método en GitHub", ex_label: "O abre un ejemplo:",
       gen: d => `Datos generados el ${d}.`,
-      kicker: p => `Contratos menores en España · ${p}`,
+      kicker: (p, d) => `Contratos menores en España · ${p} · datos oficiales descargados el ${d}`,
       h1: "¿Cuántos contratos públicos se quedan <em>justo debajo</em> del límite?",
-      lead: (n, org) => `Un contrato menor se adjudica directamente, sin concurso, si cuesta menos de 15.000 € (40.000 € en obras). Hemos analizado ${n} contratos menores de ${org} órganos de contratación. Busca el tuyo y mira cuántos de sus contratos se quedan pegados al límite, comparado con lo que cabría esperar.`,
+      lead: (n, org) => `Un contrato menor se adjudica directamente, sin concurso, si cuesta menos de 15.000 € (40.000 € en obras). Busca un organismo entre ${org} órganos de contratación y mira cuántos de sus contratos se quedan pegados al límite, comparado con lo que cabría esperar.`,
+      answer: (near, tot, band, exp, r) => `De ${tot} contratos menores de servicios y suministros, <strong class="hot num">${near}</strong> se quedan en los últimos ${band} € antes del límite. Lo esperable serían unos <strong class="num">${exp}</strong>: hay <strong class="num">${r} veces más</strong>.`,
+      answer_go: "Ver el muro", answer_note: "Es un indicador estadístico, no una acusación.",
+      nat_freq: (a, n, b, m) => `El importe más repetido en esa franja es ${a} € (${n} contratos). ${m} contratos son de ${b} € exactos.`,
       s_label: "Busca un organismo", s_ph: "Ayuntamiento de…, Diputación de…, Universidad de…, Ministerio de…",
       s_hint: n => `${n} órganos y entidades. Escribe al menos 3 letras.`, s_none: "Ningún organismo coincide. Prueba con menos palabras.",
       s_cover: "Solo aparecen los organismos que publican su perfil del contratante en la Plataforma estatal. Faltan los que usan plataformas autonómicas propias (por ejemplo, las de Cataluña, Euskadi, Madrid, Andalucía o Galicia).",
@@ -63,7 +66,7 @@
       u_wide: "Intervalo amplio: con pocos contratos la razón es muy incierta. Fíjate en el intervalo, no en el valor central.",
       u_noref: "No hay contratos en la franja de referencia, así que no se puede calcular la razón.",
       ci_title: "Observado frente a esperable", ci_one: "1 = lo esperable",
-      ci_sub: (r, a, b) => `La razón es ${r}. Con los datos disponibles, el valor real está entre ${a} y ${b} con una confianza del 95 %.`,
+      ci_sub: (r, a, b) => `La razón es ${r}. El intervalo de confianza del 95 % va de ${a} a ${b}.`,
       ci_sub_open: (a) => `Sin contratos en la franja de referencia no hay valor central; el intervalo empieza en ${a}.`,
       ai_h: "Explicación en lenguaje claro",
       ai_prov: (m, o) => `${o === "modelo" ? `Un modelo de IA abierto (${m}), ejecutado en un portátil y sin servicios de pago, eligió qué datos destacar y escribió los dos últimos apartados` : "Texto de plantilla: el borrador del modelo de IA no superó la verificación"}. Las frases con cifras las redacta el programa y se comprueban una a una; si algo no cuadra, el texto se descarta. Los números entre corchetes enlazan con el contrato en la Plataforma.`,
@@ -90,9 +93,12 @@
       foot_3: "A student project by Antonio González Fernández, built on 15–16 November 2026 for hackathons. MIT-licensed code:",
       foot_code: "code and method on GitHub", ex_label: "Or open an example:",
       gen: d => `Data generated on ${d}.`,
-      kicker: p => `Minor contracts in Spain · ${p}`,
+      kicker: (p, d) => `Minor contracts in Spain · ${p} · official data downloaded on ${d}`,
       h1: "How many public contracts land <em>just under</em> the legal limit?",
-      lead: (n, org) => `In Spain a “minor contract” can be awarded directly, with no tender, if it costs less than €15,000 (€40,000 for works). We analysed ${n} minor contracts from ${org} contracting bodies. Search for yours and see how many of its contracts sit right against the limit, compared with what you would expect.`,
+      lead: (n, org) => `In Spain a “minor contract” can be awarded directly, with no tender, if it costs less than €15,000 (€40,000 for works). Search for a body among ${org} contracting bodies and see how many of its contracts sit right against the limit, compared with what you would expect.`,
+      answer: (near, tot, band, exp, r) => `Of ${tot} minor contracts for services and supplies, <strong class="hot num">${near}</strong> stop in the last €${band} before the limit. About <strong class="num">${exp}</strong> would be expected there: <strong class="num">${r} times as many</strong>.`,
+      answer_go: "See the wall", answer_note: "A statistical indicator, not an accusation.",
+      nat_freq: (a, n, b, m) => `The most repeated amount in that band is €${a} (${n} contracts). ${m} contracts are for exactly €${b}.`,
       s_label: "Search for a public body", s_ph: "Ayuntamiento de…, Diputación de…, Universidad de…, Ministerio de…",
       s_hint: n => `${n} bodies and entities. Type at least 3 letters (names are in Spanish).`, s_none: "No body matches. Try fewer words.",
       s_cover: "Only bodies that publish their buyer profile on the national platform appear. Those using their own regional platforms (for example Catalonia, the Basque Country, Madrid, Andalusia or Galicia) are missing.",
@@ -131,7 +137,7 @@
       u_wide: "Wide interval: with few contracts the ratio is very uncertain. Look at the interval, not the central value.",
       u_noref: "There are no contracts in the reference band, so the ratio cannot be computed.",
       ci_title: "Observed versus expected", ci_one: "1 = as expected",
-      ci_sub: (r, a, b) => `The ratio is ${r}. Given the data, the true value lies between ${a} and ${b} with 95% confidence.`,
+      ci_sub: (r, a, b) => `The ratio is ${r}. The 95% confidence interval runs from ${a} to ${b}.`,
       ci_sub_open: (a) => `With no contracts in the reference band there is no central value; the interval starts at ${a}.`,
       ai_h: "Plain-language explanation",
       ai_prov: (m, o) => `${o === "modelo" ? `An open AI model (${m}), run on a laptop with no paid services, chose which facts to highlight and wrote the last two sections` : "Template text: the AI model's draft failed verification"}. Sentences with figures are written by the program and checked one by one; if anything does not match, the text is discarded. Bracketed numbers link to the contract on the official platform.`,
@@ -412,22 +418,30 @@
   }
 
   // ------------------------------------------------------------------ páginas
+  // Importe más repetido de la franja y, si está entre los frecuentes, el que se queda a un euro del límite. Sale de nacional.json.
+  function freqNote(d, R) {
+    const f = d.importes_frecuentes || [], top = f[0], just = f.find(x => x.importe === R.umbral - 1);
+    return top && just && top !== just ? `<p class="freq">${esc(t().nat_freq(fmt(top.importe), fmt(top.n), fmt(just.importe), fmt(just.n)))}</p>` : "";
+  }
   function natBlock(rule) {
     const d = NAC.reglas[rule], R = NAC.criterios.reglas[rule];
     return `<div class="tiles">
       <div class="tile hot"><div class="v num">${fmt(d.n_cerca)}</div><div class="l">${esc(t().nat_tile1(fmt(R.cerca_desde), fmt(R.umbral)))}</div></div>
       <div class="tile"><div class="v num">${fmt(d.esperado)}</div><div class="l">${esc(t().nat_tile2)}</div></div>
       <div class="tile"><div class="v num">× ${fmt(d.razon, 1)}</div><div class="l">${esc(t().nat_tile3)} · ${esc(t().ic(fmt(d.ic_inf, 2), fmt(d.ic_sup, 2)))}</div></div></div>
-      ${wallChart(d, rule)}`;
+      ${freqNote(d, R)}${wallChart(d, rule)}`;
   }
 
   function home() {
     const per = NAC.periodo.map(x => x.slice(0, 4)).join("–");
     const total = NAC.embudo.servicios_suministros + NAC.embudo.obras;
-    main.innerHTML = `<section class="hero"><p class="kicker">${esc(t().kicker(per))}</p><h1>${t().h1}</h1>
+    const A = NAC.reglas.ss, RA = NAC.criterios.reglas.ss;
+    main.innerHTML = `<section class="hero"><p class="kicker">${esc(t().kicker(per, fmtDate(NAC.generado)))}</p><h1>${t().h1}</h1>
+      <div class="answer"><p>${t().answer(fmt(A.n_cerca), fmt(A.n), fmt(RA.umbral - RA.cerca_desde), fmt(A.esperado), fmt(A.razon, 1))}</p>
+        <p class="answer-sub"><span>${esc(t().answer_note)}</span> <a href="#/" id="towall">${esc(t().answer_go)} <span aria-hidden="true">↓</span></a></p></div>
       <p class="lead">${esc(t().lead(fmt(total), fmt(NAC.n_organos)))}</p>${searchBox()}
       <p class="hint" style="max-width:72ch;color:var(--ink3);font-size:.85rem">${esc(t().s_cover)}</p></section>
-      <section><h2>${esc(t().nat_h2)}</h2><div class="seg" role="group" id="natseg">
+      <section id="wall" tabindex="-1"><h2>${esc(t().nat_h2)}</h2><div class="seg" role="group" id="natseg">
         <button type="button" data-r="ss" aria-pressed="true">${esc(t().regla.ss)}</button><button type="button" data-r="obras" aria-pressed="false">${esc(t().regla.obras)}</button></div>
         <div id="nat">${natBlock("ss")}</div>
         <div class="note limit"><p>${esc(t().foot_2)}</p></div></section>
@@ -437,6 +451,10 @@
       <section><h2>${esc(t().rank_h2)}</h2><p>${esc(t().rank_p(NAC.criterios))}</p><div id="rank"></div></section>
       <section><h2>${esc(t().cpv_h2)}</h2><p>${esc(t().cpv_p(fmt(NAC.cpv_cobertura_pct)))}</p>${cpvTable()}</section>`;
     bindSearch();
+    document.getElementById("towall").addEventListener("click", e => {
+      e.preventDefault(); const w = document.getElementById("wall");
+      w.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); w.focus({ preventScroll: true });
+    });
     document.querySelectorAll("#natseg button").forEach(b => b.addEventListener("click", () => {
       document.querySelectorAll("#natseg button").forEach(x => x.setAttribute("aria-pressed", x === b));
       const el = document.getElementById("nat"); el.innerHTML = natBlock(b.dataset.r); bindTips(el);
