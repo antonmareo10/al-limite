@@ -35,4 +35,8 @@ def test_respuesta_de_portada_sale_de_los_datos():
     justo = [f for f in frecuentes if f["importe"] == regla["umbral"] - 1]
     assert len(justo) == 1 and frecuentes[0]["n"] >= justo[0]["n"] > 0
     assert all(regla["cerca_desde"] < f["importe"] <= regla["umbral"] for f in frecuentes)
+    # La fecha de la portada es la de la descarga real y la franja se dice entera: incluye el propio límite.
+    assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}T.*", f["descargado"]) for f in nac["fuente"])
+    assert "f.descargado" in js and "fmtDate(bajado || NAC.generado), !!bajado" in js
+    assert "en el límite o justo debajo" in js and "at or just under the limit" in js
 

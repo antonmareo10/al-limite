@@ -50,17 +50,27 @@ p { margin: 12px 0; max-width: 68ch; }
 .hero h1 em { font-style: normal; }
 /* Portada: el titular se apila contra una raya roja, como los importes contra el límite en el gráfico. */
 .hero:has(.search) h1 { position: relative; width: fit-content; max-width: 13.2em; text-align: right;
-  padding: 1.5rem .32em .06em 0; border-right: 6px solid var(--limit); margin-bottom: 26px; }
+  padding: 1.5rem .32em .06em 0; border-right: 6px solid var(--limit); margin-bottom: 16px; }
 .hero:has(.search) h1::after { position: absolute; top: 0; right: 12px; font: 600 .82rem/1.3 var(--sans); letter-spacing: 0;
   font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; content: "Límite legal: 15.000 €"; content: "Límite legal: 15.000 €" / ""; }
 :lang(en) .hero:has(.search) h1::after { content: "Legal limit: €15,000"; content: "Legal limit: €15,000" / ""; }
 /* Portada: la respuesta a la pregunta del titular, antes del buscador. Las cifras salen de nacional.json. */
 .hero .kicker { max-width: none; }
-.answer { max-width: 46rem; margin: 0 0 22px; padding: 2px 0 2px 16px; border-left: 5px solid var(--limit); }
-.answer p { margin: 0; max-width: none; font-size: clamp(1.12rem, 2.6vw, 1.36rem); line-height: 1.42; color: var(--ink); }
+.answer { max-width: 60rem; margin: 0 0 14px; padding: 1px 0 1px 14px; border-left: 5px solid var(--limit); }
+.answer p { margin: 0; max-width: none; font-size: clamp(1.06rem, 2.2vw, 1.26rem); line-height: 1.36; color: var(--ink); }
 .answer strong { font-weight: 750; white-space: nowrap; }
 .answer strong.hot { color: var(--limit); }
-.answer p.answer-sub { margin-top: 8px; font-size: .9rem; color: var(--ink3); }
+.answer p.answer-sub { margin-top: 5px; font-size: .88rem; color: var(--ink3); }
+/* Portada compacta: titular, respuesta, buscador y los tres ejemplos caben en la primera pantalla de un portátil (1280 × 720). */
+.hero:has(.search) { padding-top: 22px; }
+.hero:has(.search) .lead { margin: 0; max-width: 60rem; font-size: 1rem; line-height: 1.45; }
+.hero .search { margin-top: 14px; max-width: none; }
+.hero .search label { margin-bottom: 4px; }
+.hero .search input { max-width: 720px; padding: 11px 14px; }
+.hero .search .results { max-width: 720px; }
+.hero .search .hint { margin-top: 4px; }
+.hero .examples { gap: 6px 8px; margin-top: 8px; max-width: none; font-size: .84rem; }
+.hero .examples a { padding: 3px 8px; }
 .answer-sub a { margin-left: 6px; font-weight: 600; color: var(--ink); white-space: nowrap; }
 #wall:focus { outline: none; }
 .freq { margin: 10px 0 14px; font-size: .95rem; color: var(--ink2); max-width: 72ch; }

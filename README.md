@@ -17,7 +17,8 @@ install) · **[2½-minute video](https://youtu.be/kv5HzLWF5oY)** ·
 [![Home page: search box and three one-click examples](docs/home.png)](https://al-limite-two.vercel.app)
 [![A body's page: observed, expected and the 95% interval](docs/body.png)](https://al-limite-two.vercel.app/#/u/30985210142281)
 
-Built from scratch on 15–16 November 2026 as a solo student hackathon project. It is one project, entered in
+Built on 15–16 November 2026 as a solo student hackathon project, and polished on 29 November 2026 after a
+judge-style review (presentation and wording only; the data and the analysis are unchanged). It is one project, entered in
 SLAY HACKS, Code for Change, LaunchPad Hacks, AI OpenBuild, Silicon Valley Buildathon and GenHacks (all on
 Devpost; the build dates fall inside the submission period of each). See
 [How and when this was built](#how-and-when-this-was-built).
@@ -27,7 +28,8 @@ Devpost; the build dates fall inside the submission period of each). See
 In Spain a public body can award a *contrato menor* (minor contract) directly, with no tender, if its estimated
 value is below €15,000 for services and supplies or €40,000 for works, VAT excluded (Ley 9/2017, art. 118).
 Splitting a contract to stay under the limit is forbidden (art. 99.2), but it is hard to see contract by contract.
-Spain's independent procurement supervisor (OIReScon) wrote in its 2025 annual supervision report that
+Spain's independent procurement supervisor (OIReScon) wrote in its 2025 annual supervision report
+(approved in December 2025; it covers 2024 contracting) that
 there is no aggregated data on minor contracting in the public sector, "so it cannot be analysed systematically"
 ([executive summary, page 7, in Spanish](https://www.hacienda.gob.es/RSC/OIReScon/informe-anual-supervision-2025/ias2025-resumen-ejecutivo-es.pdf); my translation).
 This project does not fill that gap: it covers only the bodies that publish on the national platform.
@@ -56,7 +58,7 @@ Spanish UI with an English toggle. Static site, no backend, no tracking, works o
 | | Services and supplies | Works |
 |---|---|---|
 | Minor contracts analysed | 1,374,964 | 95,831 |
-| Just under the limit | 68,251 (€14,000–15,000] | 13,484 (€37,500–40,000] |
+| At or just under the limit | 68,251 (€14,000–15,000] | 13,484 (€37,500–40,000] |
 | Expected from the reference band | 19,009 | 3,171 |
 | Observed / expected | **3.59** (95% CI 3.56–3.63) | **4.25** (95% CI 4.15–4.35) |
 | Bodies with a bunching signal | 684 of 1,243 assessable | 121 of 174 assessable |
@@ -182,10 +184,13 @@ No JavaScript dependencies and no build step. Python: numpy, pandas, scipy, lxml
 
 ## How and when this was built
 
-- **Built from scratch on 15–16 November 2026** (see the git history; first commit 15 Nov 2026, 17:28 CET) for
+- **Built on 15–16 November 2026** (see the git history; first commit 15 Nov 2026, 17:28 CET) for
   SLAY HACKS on Devpost, and entered as the same project in Code for Change, LaunchPad Hacks, AI OpenBuild,
-  Silicon Valley Buildathon and GenHacks. All code in this repository was written from 15 November 2026 on;
-  later commits are small fixes.
+  Silicon Valley Buildathon and GenHacks. All code in this repository was written from 15 November 2026 on.
+- **Polished on 29 November 2026** after a judge-style review of the live site (commits of that date): the home
+  page gives the national result before the search box, the confidence interval and the "at or just under the
+  limit" band are worded exactly, and the supervisor's sentence has a linked source. The data, the analysis
+  and the AI explanations are the ones generated on 15–16 November.
 - **Prior work it builds on (ideas, not code):** the question comes from my earlier data-journalism pieces for
   the Open Data Bizkaia data-journalism challenge (November 2026), one of which looked at minor contracts in
   Bizkaia. That pipeline was not reused: this is a new national analysis, written from scratch, with the

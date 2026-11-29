@@ -19,13 +19,13 @@
       skip: "Saltar al contenido", nav_home: "Inicio", nav_rank: "Ranking", nav_method: "Método", loading: "Cargando datos…",
       foot_1: "Fuente: Plataforma de Contratación del Sector Público (Ministerio de Hacienda), conjunto de datos abiertos «Contratos menores de perfiles del contratante». Elaboración propia.",
       foot_2: "La acumulación de importes junto al límite es un indicador estadístico. No prueba que un contrato se haya fraccionado ni que nadie haya actuado mal.",
-      foot_3: "Proyecto de estudiante de Antonio González Fernández, hecho el 15 y 16 de noviembre de 2026 para hackatones. Código con licencia MIT:",
+      foot_3: "Proyecto de estudiante de Antonio González Fernández, hecho el 15 y 16 de noviembre de 2026 para hackatones y pulido el 29 de noviembre tras una revisión como la que haría un jurado. Código con licencia MIT:",
       foot_code: "código y método en GitHub", ex_label: "O abre un ejemplo:",
       gen: d => `Datos generados el ${d}.`,
-      kicker: (p, d) => `Contratos menores en España · ${p} · datos oficiales descargados el ${d}`,
+      kicker: (p, d, dl) => `Contratos menores en España · ${p} · ${dl ? "datos oficiales descargados el" : "análisis hecho el"} ${d}`,
       h1: "¿Cuántos contratos públicos se quedan <em>justo debajo</em> del límite?",
-      lead: (n, org) => `Un contrato menor se adjudica directamente, sin concurso, si cuesta menos de 15.000 € (40.000 € en obras). Busca un organismo entre ${org} órganos de contratación y mira cuántos de sus contratos se quedan pegados al límite, comparado con lo que cabría esperar.`,
-      answer: (near, tot, band, exp, r) => `De ${tot} contratos menores de servicios y suministros, <strong class="hot num">${near}</strong> se quedan en los últimos ${band} € antes del límite. Lo esperable serían unos <strong class="num">${exp}</strong>: hay <strong class="num">${r} veces más</strong>.`,
+      lead: (n, org) => `Un contrato menor se adjudica directamente, sin concurso, si cuesta menos de 15.000 € (40.000 € en obras). Busca uno de los ${org} órganos de contratación y compara los suyos con lo esperable.`,
+      answer: (near, tot, lo, hi, exp, r) => `De ${tot} contratos menores de servicios y suministros, <strong class="hot num">${near}</strong> están en el límite o justo debajo (más de ${lo}\u00a0€ y hasta ${hi}\u00a0€). Lo esperable serían unos <strong class="num">${exp}</strong>: hay <strong class="num">${r} veces más</strong>.`,
       answer_go: "Ver el muro", answer_note: "Es un indicador estadístico, no una acusación.",
       nat_freq: (a, n, b, m) => `El importe más repetido en esa franja es ${a} € (${n} contratos). ${m} contratos son de ${b} € exactos.`,
       s_label: "Busca un organismo", s_ph: "Ayuntamiento de…, Diputación de…, Universidad de…, Ministerio de…",
@@ -90,13 +90,13 @@
       skip: "Skip to content", nav_home: "Home", nav_rank: "Ranking", nav_method: "Method", loading: "Loading data…",
       foot_1: "Source: Plataforma de Contratación del Sector Público (Spanish Ministry of Finance), open dataset “Contratos menores de perfiles del contratante”. Own analysis.",
       foot_2: "A pile-up of amounts just under the limit is a statistical indicator. It does not prove that a contract was split or that anyone acted improperly.",
-      foot_3: "A student project by Antonio González Fernández, built on 15–16 November 2026 for hackathons. MIT-licensed code:",
+      foot_3: "A student project by Antonio González Fernández, built on 15–16 November 2026 for hackathons and polished on 29 November after a judge-style review. MIT-licensed code:",
       foot_code: "code and method on GitHub", ex_label: "Or open an example:",
       gen: d => `Data generated on ${d}.`,
-      kicker: (p, d) => `Minor contracts in Spain · ${p} · official data downloaded on ${d}`,
+      kicker: (p, d, dl) => `Minor contracts in Spain · ${p} · ${dl ? "official data downloaded on" : "analysis run on"} ${d}`,
       h1: "How many public contracts land <em>just under</em> the legal limit?",
-      lead: (n, org) => `In Spain a “minor contract” can be awarded directly, with no tender, if it costs less than €15,000 (€40,000 for works). Search for a body among ${org} contracting bodies and see how many of its contracts sit right against the limit, compared with what you would expect.`,
-      answer: (near, tot, band, exp, r) => `Of ${tot} minor contracts for services and supplies, <strong class="hot num">${near}</strong> stop in the last €${band} before the limit. About <strong class="num">${exp}</strong> would be expected there: <strong class="num">${r} times as many</strong>.`,
+      lead: (n, org) => `In Spain a “minor contract” can be awarded directly, with no tender, if it costs less than €15,000 (€40,000 for works). Search any of ${org} contracting bodies to compare its contracts with what you would expect.`,
+      answer: (near, tot, lo, hi, exp, r) => `Of ${tot} minor contracts for services and supplies, <strong class="hot num">${near}</strong> are at or just under the limit (above €${lo}, up to €${hi}). About <strong class="num">${exp}</strong> would be expected there: <strong class="num">${r} times as many</strong>.`,
       answer_go: "See the wall", answer_note: "A statistical indicator, not an accusation.",
       nat_freq: (a, n, b, m) => `The most repeated amount in that band is €${a} (${n} contracts). ${m} contracts are for exactly €${b}.`,
       s_label: "Search for a public body", s_ph: "Ayuntamiento de…, Diputación de…, Universidad de…, Ministerio de…",
@@ -436,8 +436,10 @@
     const per = NAC.periodo.map(x => x.slice(0, 4)).join("–");
     const total = NAC.embudo.servicios_suministros + NAC.embudo.obras;
     const A = NAC.reglas.ss, RA = NAC.criterios.reglas.ss;
-    main.innerHTML = `<section class="hero"><p class="kicker">${esc(t().kicker(per, fmtDate(NAC.generado)))}</p><h1>${t().h1}</h1>
-      <div class="answer"><p>${t().answer(fmt(A.n_cerca), fmt(A.n), fmt(RA.umbral - RA.cerca_desde), fmt(A.esperado), fmt(A.razon, 1))}</p>
+    // Fecha de la portada: la de la última descarga real (nacional.json → fuente[].descargado); si faltara, la del análisis.
+    const bajado = (NAC.fuente || []).map(f => (f.descargado || "").slice(0, 10)).filter(Boolean).sort().pop();
+    main.innerHTML = `<section class="hero"><p class="kicker">${esc(t().kicker(per, fmtDate(bajado || NAC.generado), !!bajado))}</p><h1>${t().h1}</h1>
+      <div class="answer"><p>${t().answer(fmt(A.n_cerca), fmt(A.n), fmt(RA.cerca_desde), fmt(RA.umbral), fmt(A.esperado), fmt(A.razon, 1))}</p>
         <p class="answer-sub"><span>${esc(t().answer_note)}</span> <a href="#/" id="towall">${esc(t().answer_go)} <span aria-hidden="true">↓</span></a></p></div>
       <p class="lead">${esc(t().lead(fmt(total), fmt(NAC.n_organos)))}</p>${searchBox()}
       <p class="hint" style="max-width:72ch;color:var(--ink3);font-size:.85rem">${esc(t().s_cover)}</p></section>
