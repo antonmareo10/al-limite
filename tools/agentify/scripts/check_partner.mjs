@@ -8,7 +8,7 @@
 // loads with the headers a browser needs, then prints what the partner's network can
 // reach and what to add to this site. It exits with code 1 when it finds errors.
 
-// Vendored from cognizant-ai-labs/agentic-web (commit e342997, Apache-2.0): the runtime imports
+// Vendored from cognizant-ai-labs/agentic-web (commit ddbb57a, Apache-2.0): the runtime imports
 // point at this repository's copy, site/runtime, instead of the skill's runtime/ folder.
 import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
