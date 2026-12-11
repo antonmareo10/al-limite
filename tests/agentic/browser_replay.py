@@ -11,6 +11,11 @@ Usage (three local servers first: npm run serve on --port 8791, the second site 
 --open-as localhost, and node tests/agentic/replay_router.mjs --port 8793):
   python -I tests/agentic/browser_replay.py --site http://127.0.0.1:8791/ \
       --second http://localhost:8792/ --router http://127.0.0.1:8793/v1 [--shots DIR]
+
+--site may be the public site: the steps without a model then run on it. A public HTTPS page
+cannot call a router on this computer, so the step with the replayed model needs a local copy
+(--model-site), and the second site is always a local copy. That copy still loads Al límite's
+published network and reads through its published bridge.
 """
 import argparse
 import json
@@ -22,6 +27,7 @@ from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--site", required=True)
+ap.add_argument("--model-site", default="", help="the copy of the site for the step with the replayed model; default: --site")
 ap.add_argument("--second", required=True)
 ap.add_argument("--router", required=True)
 ap.add_argument("--shots", default="")
@@ -108,7 +114,7 @@ with sync_playwright() as p:
 
     # 2. Al límite with the replayed model: the answer and the code check under it.
     ctx, page = new_page(b, True)
-    page.goto(a.site + "?ask", wait_until="load")
+    page.goto((a.model_site or a.site) + "?ask", wait_until="load")
     page.wait_for_selector("#ns-input", timeout=30000)
     page.wait_for_timeout(1000)
     page.fill("#ns-input", OURENSE)
@@ -135,7 +141,7 @@ with sync_playwright() as p:
     check("al-limite-agent.vercel.app" in card or "Al límite" in card, "second site: the consent card names Al límite")
     page.evaluate("() => document.querySelector('#ns-msgs .ns-consent').scrollIntoView({ block: 'center' })")
     page.wait_for_timeout(300)
-    shot(page, "3-second-site-consent-card.png")
+    shot(page, "3-second-site-consent-card-replay.png")
     for cand in page.query_selector_all(".ns-consent-actions button"):
         if cand.inner_text().strip().lower().startswith("allow"):
             cand.click()
@@ -165,11 +171,15 @@ with sync_playwright() as p:
     check(bool(remote) and remote[0][1] == "ok" and remote[0][2] == [], "second site: the call to Al límite succeeds and carries no sly_data")
     page.evaluate("() => document.getElementById('form-h').scrollIntoView()")
     page.wait_for_timeout(300)
-    shot(page, "4-second-site-drafted-request.png")
+    shot(page, "4-second-site-drafted-request-replay.png")
     ctx.close()
     b.close()
 
 print("console errors:", errors or "none")
-print("responses with an error status:", missing or "none")
+# The runtime asks a saved router for /agent-manifest.json, to see whether it is another site's
+# published mock. The replay router has none, so that 404 is expected.
+unexpected = [u for u in missing if not u.endswith(":" + a.router.split(":")[-1].split("/")[0] + "/agent-manifest.json")]
+print("responses with an error status, other than the router's missing manifest:", unexpected or "none")
+check(not unexpected, "no page file is missing")
 print("FAILED: " + "; ".join(failed) if failed else "all browser checks passed")
 sys.exit(1 if failed else 0)
