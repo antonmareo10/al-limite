@@ -5,13 +5,15 @@ import { App } from "./request.js";
 const TEXT = {
   es: {
     greeting: "Dime de qué organismo quieres ver contratos. Con tu permiso, pregunto a Al límite cuáles se quedan junto al límite legal y relleno la solicitud con sus números de expediente y enlaces oficiales. Tus datos personales los añades tú en el escrito.",
-    needs_key: "Para conversar hace falta un modelo de IA: pon tu proveedor y tu clave en «AI model settings», abajo.",
+    needs_key: "Para conversar hace falta un modelo de IA: conéctalo en «AI model settings», bajo el chat. La clave se queda en tu navegador.",
+    typed: "Tu pregunta ya está escrita en el chat.",
     ready: "Asistente conectado a esta página.",
     failed: "El asistente no se ha podido cargar. Puedes usar el formulario directamente.",
   },
   en: {
     greeting: "Tell me which body's contracts you want to see. With your permission I ask Al límite which ones sit just under the legal limit, and fill in the request with their file numbers and official links. You add your personal details to the letter yourself.",
-    needs_key: "Chatting needs an AI model: add your provider and key in “AI model settings” below.",
+    needs_key: "Chatting needs an AI model: connect one in “AI model settings”, below the chat. Your key stays in this browser.",
+    typed: "Your question is ready in the chat box.",
     ready: "Assistant connected to this page.",
     failed: "The assistant could not load. You can still use the form directly.",
   },
@@ -28,11 +30,17 @@ export class AssistantMount {
       const { boot } = await import("./runtime/index.js");
       const booted = await boot("#agent-app", { originUrl: siteBase, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href });
       AssistantMount.engine = booted.engine;
+      document.addEventListener("click", e => {
+        const q = e.target.closest("[data-question]");
+        if (q) AssistantMount.ask(q.textContent.trim());
+      });
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
-      const needsKey = !booted.engine.mockLLM && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
+      // The same test as the runtime's "API key required" badge in runtime/ui.js.
+      const needsKey = !booted.engine.mockLLM && !booted.engine.publisherFundedLLM
+        && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey ? tx().needs_key : tx().ready;
       if (!needsKey) {
         const first = document.querySelector("#ns-msgs .ns-msg.bot");
@@ -44,6 +52,27 @@ export class AssistantMount {
       console.error("Assistant startup failed", error);
       return null;
     }
+  }
+
+  /**
+   * An example question from the page: scroll to the chat, type the question and, when a model
+   * is set up, send it. Without a model the question stays typed.
+   *
+   * :param question: The question's text.
+   */
+  static ask(question) {
+    const engine = AssistantMount.engine;
+    const input = document.querySelector("#ns-input");
+    if (!engine || !input) return;
+    document.querySelector("#assistant").scrollIntoView();
+    input.value = question;
+    input.focus({ preventScroll: true });
+    const needsKey = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
+    if (needsKey) {
+      document.querySelector("#assistant-status").textContent = `${tx().typed} ${tx().needs_key}`;
+      return;
+    }
+    document.querySelector("#ns-send")?.click();
   }
 
   /** No action here is irreversible; a partner's action gets the runtime's own dialog. */

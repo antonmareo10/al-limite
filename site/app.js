@@ -2,6 +2,7 @@
    Es un módulo: los datos y las reglas están en core.js, que comparten la página y los agentes.
    Exporta App.page, las operaciones de la página que el asistente puede usar (site-actions.js). */
 import { EVL, bestLevel, siteData } from "./core.js";
+import { COMPANION_URL, EXAMPLE_QUESTIONS } from "./examples.js";
 
 export const App = (() => {
   "use strict";
@@ -26,7 +27,11 @@ export const App = (() => {
       ask: "Pregunta a los agentes", as_h: "Pregunta a los agentes", as_agents: "Agentes trabajando y trazas",
       as_p: "Dos agentes trabajan juntos: uno busca en los datos de Al límite y te responde; el otro revisa cada borrador con un programa antes de que lo leas. No acusan a nadie ni nombran empresas.",
       as_note: "Tus mensajes y los datos que leen los agentes van al proveedor de IA que elijas abajo, con tu propia clave, que se queda en este navegador.",
-      ask_cta: "¿Prefieres preguntar? Los agentes buscan el organismo, leen sus cifras y un programa revisa cada respuesta.",
+      ask_tag: "Nuevo: con agentes",
+      ask_p: "Lo que los agentes añaden a los gráficos: preguntas por tu propio organismo con tus palabras, un programa comprueba cada cifra de la respuesta y un segundo sitio redacta la solicitud legal para ver los expedientes de esos contratos.",
+      ask_try: "Prueba con un clic:", ask_next: "Después, pide los expedientes: Pide el expediente",
+      ask_nokey: "¿Sin clave de IA?", ask_runs: "Mira ejecuciones reales grabadas, paso a paso",
+      ask_key: "Con clave: «Connect with Otari» o «Connect with OpenRouter» en el panel, sin copiar nada; la clave se queda en tu navegador.",
       nav_agents: "Agentes", as_how: "Cómo trabajan los agentes y ejecuciones grabadas",
       rec: { q: "Pregunta:", model_call: "llamada al modelo", check: "Revisión por código", steps: n => `Los ${n} pasos que registró el runtime`,
         meta: (m, d, s, w) => `Grabada el ${d} con ${m}, en ${w}. ${s} s de principio a fin. No es en directo.`, figs: (a, b) => `${a} de ${b} cifras encontradas en los datos leídos para esta respuesta` },
@@ -101,7 +106,11 @@ export const App = (() => {
       ask: "Ask the agents", as_h: "Ask the agents", as_agents: "Agents at work and traces",
       as_p: "Two agents work together: one looks up Al límite's data and answers you; the other checks every draft with a program before you read it. They accuse no one and name no companies.",
       as_note: "Your messages and the data the agents read go to the AI provider you choose below, with your own key, which stays in this browser.",
-      ask_cta: "Rather ask? The agents find the body, read its figures, and a program checks every answer.",
+      ask_tag: "New: with agents",
+      ask_p: "What the agents add to the charts: you ask about your own public body in plain words, code checks every figure in the answer, and a second site drafts the legal request to see those contracts' files.",
+      ask_try: "Try one click:", ask_next: "Then ask for the files: Pide el expediente",
+      ask_nokey: "No AI key?", ask_runs: "See real recorded runs, step by step",
+      ask_key: "With a key: “Connect with Otari” or “Connect with OpenRouter” in the panel, nothing to copy; the key stays in your browser.",
       nav_agents: "Agents", as_how: "How the agents work, and recorded runs",
       rec: { q: "Question:", model_call: "model call", check: "Checked by code", steps: n => `The ${n} steps the runtime traced`,
         meta: (m, d, s, w) => `Recorded on ${d} with ${m}, on ${w}. ${s} s from start to end. Not live.`, figs: (a, b) => `${a} of ${b} figures found in the data read for this answer` },
@@ -337,6 +346,14 @@ export const App = (() => {
     if (!rows.length) return "";
     return `<p class="examples"><span>${esc(t().ex_label)}</span> ${rows.map(f => `<a href="#/u/${esc(f[0])}">${esc(f[2])} ${badge(f[5] || "insuficiente")}</a>`).join(" ")}</p>`;
   }
+  // Lo que los agentes añaden, en la primera pantalla: una frase, preguntas de ejemplo de un clic
+  // (se escriben en el chat y, si hay modelo configurado, se envían) y el camino sin clave.
+  function askBox() {
+    const chips = EXAMPLE_QUESTIONS.map(q => `<button type="button" class="q" data-question="${esc(q[lang] || q.en)}" aria-controls="assistant">${esc(q[lang] || q.en)}</button>`).join("");
+    return `<aside class="askbox" aria-labelledby="askbox-h"><p class="askbox-p"><b id="askbox-h">${esc(t().ask_tag)}</b> ${esc(t().ask_p)}</p>
+      <p class="askbox-q"><span>${esc(t().ask_try)}</span> ${chips} <a class="q next" href="${COMPANION_URL}">${esc(t().ask_next)}<span aria-hidden="true"> ↗</span></a></p>
+      <p class="askbox-k"><b>${esc(t().ask_nokey)}</b> <a href="#/agentes/runs">${esc(t().ask_runs)} →</a> <span>${esc(t().ask_key)}</span></p></aside>`;
+  }
   function searchBox() {
     return `<div class="search" role="search"><label for="q">${esc(t().s_label)}</label>
       <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(t().s_ph)}" aria-controls="res" aria-describedby="qh">
@@ -402,9 +419,9 @@ export const App = (() => {
     const per = NAC.periodo.map(x => x.slice(0, 4)).join("–");
     const total = NAC.embudo.servicios_suministros + NAC.embudo.obras;
     main.innerHTML = `<section class="hero"><p class="kicker">${esc(t().kicker(per))}</p><h1>${t().h1}</h1>
+      ${askBox()}
       <p class="lead">${esc(t().lead(fmt(total), fmt(NAC.n_organos)))}</p>${searchBox()}
-      <p class="hint" style="max-width:72ch;color:var(--ink3);font-size:.85rem">${esc(t().s_cover)}</p>
-      <p class="ask-cta"><button type="button" class="ask" data-ask aria-controls="assistant">${esc(t().ask)} →</button> <span>${esc(t().ask_cta)}</span></p></section>
+      <p class="hint" style="max-width:72ch;color:var(--ink3);font-size:.85rem">${esc(t().s_cover)}</p></section>
       <section><h2>${esc(t().nat_h2)}</h2><div class="seg" role="group" id="natseg">
         <button type="button" data-r="ss" aria-pressed="true">${esc(t().regla.ss)}</button><button type="button" data-r="obras" aria-pressed="false">${esc(t().regla.obras)}</button></div>
         <div id="nat">${natBlock("ss")}</div>
@@ -519,6 +536,7 @@ export const App = (() => {
     try {
       const rec = await (await fetch("runs/recorded.json")).json();
       box.innerHTML = rec.runs.map(recordedRun).join("");
+      if (location.hash.endsWith("/runs")) document.getElementById("recorded")?.scrollIntoView();
     } catch (e) { box.innerHTML = `<p class="loading">${esc(t().err)}</p>`; }
   }
   function recordedRun(r) {
@@ -556,7 +574,7 @@ export const App = (() => {
       if (h.startsWith("u/")) await unit(decodeURIComponent(h.slice(2)));
       else if (h === "ranking") ranking();
       else if (h === "metodo") await metodo();
-      else if (h === "agentes") await agentes();
+      else if (h === "agentes" || h === "agentes/runs") await agentes();
       else home();
     } catch (e) { console.error(e); main.innerHTML = `<p class="loading">${esc(t().err)}</p>`; }
     bindTips(main); if (!h.startsWith("u/")) bindFold(main);
@@ -575,7 +593,11 @@ export const App = (() => {
     try { localStorage.setItem("lang", lang); } catch {}
     applyLang(); route();
   });
-  addEventListener("hashchange", () => { route().then(() => { scrollTo({ top: 0, left: 0, behavior: "instant" }); main.focus({ preventScroll: true }); }); });
+  addEventListener("hashchange", () => { route().then(() => {
+    const runs = location.hash.endsWith("/runs") && document.getElementById("recorded");
+    if (runs) runs.scrollIntoView(); else scrollTo({ top: 0, left: 0, behavior: "instant" });
+    main.focus({ preventScroll: true });
+  }); });
   let wasNarrow = NARROW();
   addEventListener("resize", () => { if (NARROW() !== wasNarrow) { wasNarrow = NARROW(); route(); } });
   start();

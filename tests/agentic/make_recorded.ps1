@@ -1,4 +1,6 @@
-# Rebuilds site/runs/recorded.json from the runs kept in docs/agentic-runs/2026-11-22.
+﻿# Rebuilds site/runs/recorded.json from the runs kept in docs/agentic-runs/2026-11-22.
+# The file starts with a UTF-8 byte order mark: without it Windows PowerShell 5.1 reads the
+# accents in the Spanish titles in the wrong code page.
 # Run from the repository root:  powershell -File tests/agentic/make_recorded.ps1
 $r = "docs\agentic-runs\2026-11-22"
 $m8 = "Qwen3-8B (Q4_K_M, llama.cpp, laptop)"

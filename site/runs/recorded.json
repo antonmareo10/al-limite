@@ -75,7 +75,7 @@
    "date": "2026-11-22",
    "where": {
     "en": "a local copy of Pide el expediente, which loaded this site's live network after the consent card",
-    "es": "una copia local de Pide el expediente, que cargÃ³ la red publicada de esta web tras la tarjeta de consentimiento"
+    "es": "una copia local de Pide el expediente, que cargó la red publicada de esta web tras la tarjeta de consentimiento"
    },
    "steps": [
     {
@@ -135,7 +135,7 @@
   {
    "title": {
     "en": "The ranking, every ratio with its interval",
-    "es": "El ranking, cada razÃ³n con su intervalo"
+    "es": "El ranking, cada razón con su intervalo"
    },
    "question": "Which bodies have the strongest bunching signal for works contracts?",
    "answer": "The bodies with the strongest bunching signal for works contracts are as follows:\n\nConsejería de Fomento e Infraestructuras de la Región de Murcia - Ratio: 34.19 (95% interval: 24.76 to 48.25)\nServicio Territorial de Movilidad y Transformación Digital de Valladolid - Ratio: 87.5 (95% interval: 22.48 to 750.91)\nPresidencia de la Confederación Hidrográfica del Ebro - Ratio: 24.49 (95% interval: 19.18 to 31.61)\nSecretaría de Estado de Transportes y Movilidad Sostenible - Demarcación de Carreteras del Estado en Aragón - Ratio: 39.38 (95% interval: 18.81 to 95.16)\nSecretaría de Estado de Planificación e Infraestructuras - Demarcación de Carreteras del Estado en Castilla y León Occidental - Ratio: 35.56 (95% interval: 17.61 to 81.27)\nServicio Territorial de Movilidad y Transformación Digital de Burgos - Ratio: 35.83 (95% interval: 15.19 to 103.02)\nDemarcación de Carreteras del Estado en La Rioja - Ratio: 48.33 (95% interval: 14.98 to 247.94)\nJunta de Gobierno del Ayuntamiento de Marbella - Ratio: 31.67 (95% interval: 13.28 to 91.65)\nServicio Territorial de Movilidad y Transformación Digital de Segovia - Ratio: 25.56 (95% interval: 12.36 to 59.38)\nSecretaría de Estado de Planificación e Infraestructuras - Demarcación de Carreteras del Estado en Madrid - Ratio: 17.29 (95% interval: 11.78 to 25.96)\n\nThese figures are statistical signals, not proof of wrongdoing. They indicate a reason to review the files for these bodies. For more details, visit their official records.",
@@ -173,7 +173,7 @@
   {
    "title": {
     "en": "Flagged: a small model left out the caveat",
-    "es": "Marcada: un modelo pequeÃ±o omitiÃ³ la cautela"
+    "es": "Marcada: un modelo pequeño omitió la cautela"
    },
    "question": "Does the Ayuntamiento de Ourense have many contracts just under the limit?",
    "answer": "The Ayuntamiento de Ourense has a \"bunching signal\" for contracts just under the legal limit, indicating an unusual concentration of contracts near the threshold. For services and supplies, 163 contracts are just under the €15,000 limit, with a ratio of 7.6 times the expected number (95% interval 5.9 to 9.8). For works, 19 contracts are just under the €40,000 limit, with a ratio of 6.3 times the expected number (95% interval 3.0 to 13.4). These figures suggest a need to review the contracts for further analysis. For detailed information, visit the body's page: link.",

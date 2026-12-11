@@ -2,6 +2,7 @@
   "metadata": {
     "description": "Drafts a request under Spain's transparency law to see the files of public contracts. For a body's contracts just under the legal limit, it asks Al límite's agents, after you agree.",
     "sample_queries": [
+      "Draft a request for the files of the Principado de Asturias's contracts just under the limit.",
       "Draft a request for the files of the Ayuntamiento de Ourense's contracts just under the limit.",
       "Put the 3 newest contracts of the Diputación Provincial de Ourense just under the limit in the request.",
       "Where do I file the request, and how long do they have to answer?",

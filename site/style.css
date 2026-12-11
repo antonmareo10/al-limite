@@ -200,10 +200,22 @@ td a { font-weight: 700; }
   border: 1.5px solid var(--ai); border-radius: 2px; background: var(--surface); color: var(--ai); font-weight: 700; font-size: .88rem; }
 .top nav .ask svg { fill: currentColor; flex: none; }
 .top nav .ask:hover, .top nav .ask[aria-expanded="true"] { background: var(--ai); color: var(--surface); }
-.ask-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 18px 0 0; font-size: .9rem; color: var(--ink2); max-width: 720px; }
-.ask-cta .ask { border: 1.5px solid var(--ai); border-radius: 2px; background: var(--surface); color: var(--ai); font-weight: 700; padding: 8px 14px; min-height: 40px; }
-.ask-cta .ask:hover { background: var(--ai); color: var(--surface); }
-.ask-cta span { flex: 1 1 260px; }
+/* Portada: lo que añaden los agentes, con preguntas de ejemplo de un clic y el camino sin clave. */
+.askbox { max-width: 920px; margin: 0 0 22px; padding: 12px 16px 12px; background: var(--surface); border: 1.5px solid var(--ai); border-left-width: 6px; border-radius: 2px; }
+.askbox p { max-width: none; margin: 0; }
+.askbox-p { font-size: 1rem; line-height: 1.45; color: var(--ink); }
+.askbox-p b { display: inline-block; margin-right: 6px; padding: 1px 7px; border: 1.5px dashed var(--ai); border-radius: 2px; color: var(--ai);
+  font-size: .74rem; font-stretch: var(--semi); text-transform: uppercase; letter-spacing: .03em; vertical-align: 1px; }
+.askbox-q { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 10px !important; font-size: .86rem; color: var(--ink2); }
+.askbox .q { display: inline-block; text-align: left; padding: 6px 10px; min-height: 34px; border: 1.5px solid var(--ai); border-radius: 2px; background: var(--surface);
+  color: var(--ai); font-weight: 650; font-size: .86rem; line-height: 1.3; text-decoration: none; }
+.askbox .q:hover, .askbox .q:focus-visible { background: var(--ai); color: var(--surface); }
+.askbox .q.next { border-style: dashed; color: var(--ink); border-color: var(--edge); font-weight: 600; }
+.askbox .q.next:hover, .askbox .q.next:focus-visible { background: var(--chip); color: var(--ink); }
+.askbox-k { margin-top: 10px !important; font-size: .84rem; line-height: 1.45; color: var(--ink2); }
+.askbox-k a { color: var(--ai); font-weight: 700; margin-right: 8px; }
+.askbox-k span { color: var(--ink3); }
+#assistant-status a { color: inherit; }
 
 .assistant { position: fixed; z-index: 30; top: 0; right: 0; bottom: 0; width: min(480px, 100vw); display: flex; flex-direction: column;
   background: var(--bg); border-left: 2px solid var(--ink); box-shadow: -12px 0 32px rgb(0 0 0 / .14); padding: 12px 16px 10px; overflow-y: auto; overscroll-behavior: contain; }
@@ -214,7 +226,8 @@ td a { font-weight: 700; }
 #assistant-close:hover { border-color: var(--ink); }
 .assistant-lead { font-size: .88rem; line-height: 1.45; margin: 10px 0 4px; color: var(--ink2); }
 .assistant-note { font-size: .78rem; line-height: 1.4; margin: 4px 0; color: var(--ink3); }
-#assistant-status { font-size: .8rem; margin: 4px 0 8px; color: var(--ai); font-weight: 600; min-height: 1.2em; }
+#assistant-status { font-size: .8rem; line-height: 1.45; margin: 4px 0 8px; color: var(--ai); font-weight: 600; min-height: 1.2em; }
+.assistant > p, .assistant-head { flex: none; }
 @media (min-width: 1180px) {
   body.asking .top, body.asking main, body.asking .foot { margin-right: 496px; margin-left: max(16px, calc((100vw - 496px - 1080px) / 2)); }
   .assistant { box-shadow: none; }

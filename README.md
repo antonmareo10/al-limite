@@ -210,9 +210,10 @@ Added from 22 November 2026, on the `agentic-web` branch, for the
 and was built with that repository's `agentify-website` skill. Everything above (data, statistics, site) predates it;
 what is new is listed here.
 
-- **Site:** <https://al-limite-agent.vercel.app/> (press *Ask the agents*, or open `/?ask`). The
-  [Agents page](https://al-limite-agent.vercel.app/#/agentes) explains them and shows recorded runs for visitors
-  without a key. The original site, without agents, stays at <https://al-limite-two.vercel.app/>.
+- **Site:** <https://al-limite-agent.vercel.app/>. The first screen says what the agents add to the charts and
+  has example questions that start a chat with one click (or press *Ask the agents*, or open `/?ask`). The
+  [Agents page](https://al-limite-agent.vercel.app/#/agentes/runs) explains them and shows recorded runs for
+  visitors without a key. The original site, without agents, stays at <https://al-limite-two.vercel.app/>.
 - **MCP server** (read-only, same six reads): `https://al-limite-agent.vercel.app/api/mcp`. Agents learn to use it
   from its [SKILL.md](https://al-limite-agent.vercel.app/skills/al-limite-mcp/SKILL.md)
   ([Agent Skills](https://agentskills.io/specification) format, `site/skills/al-limite-mcp/`).
@@ -227,13 +228,14 @@ what is new is listed here.
 |---|---|---|
 | Network | `site/al_limite_guide.hocon` → `al_limite_guide.network.json` | Two agents: **al_limite_guide** reads the data and drafts the answer; **caution_check** runs the honesty check on the draft and fixes it (Neuro SAN HOCON, built and validated with the skill's `build_network.mjs`) |
 | Site actions | `site/agent-tools.js`, `site/site-actions.js` | `look_up_body`, `list_contracts_near_limit`, `get_ranking`, `get_national_overview`, `get_method`, `check_answer` (reads) and `open_body_page` (opens a body's page behind the chat) |
-| Shared reads | `site/bridge/bridge-actions.js` | The six reads, shared with every agent site (`"*"`): it is public data the site already shows |
+| Shared reads | `site/bridge/bridge-actions.js` | The six reads, shared with every agent site (`EVERY_SITE`, `"*"`): each returns only public data the site already shows. The one write, `open_body_page`, is not shared |
 | Honesty check | `site/honesty.js` | Deterministic code, no model (see below) |
 | Data and rules | `site/core.js` | The page and the agents use the same search, ranking and method code |
 | MCP server | `site/mcp-server.js`, `site/api/mcp.js` | The six reads over MCP (Streamable HTTP, 2025-06-18), validated with the runtime's own validator |
 | MCP skill | `site/skills/al-limite-mcp/SKILL.md` | What the server does, its tools, examples and limits, for any agent; `tests/agentic/skill.test.mjs` runs every example against the data |
 | Agents page | `site/agentes.*.html`, `site/runs/recorded.json` | How the agents work, and recorded runs built from `docs/agentic-runs/` by `tests/agentic/make_recorded.ps1` |
-| Runtime | `site/runtime/` | nsdeploy's browser runtime as shipped by the skill, byte for byte (`tools/agentify/runtime.sha256`) |
+| Runtime | `site/runtime/` | nsdeploy's browser runtime as shipped by the skill at upstream commit `ddbb57a` (11 December 2026), byte for byte (`tools/agentify/runtime.sha256`) |
+| Example questions | `site/examples.js` | The one-click questions on the home page; a test looks up every body they name in the data |
 | Publication | `agent-manifest.json`, `links.json`, `agent-mcp.json`, `.well-known/nsdeploy*.json`, `vercel.json` | Manifest with the default router (hosted Otari) and a closed peer policy; CORS on the public files; CSP on the page and the sandbox worker |
 
 The agents run in the visitor's browser. Their model calls go to the provider the visitor picks in
@@ -273,12 +275,21 @@ a composition cycle and an over-budget request. `python -m pytest` still runs th
 and records every agent and tool call. It is how the site was tried with a local open model (Qwen3 through
 llama.cpp), with no paid API.
 
+`tests/agentic/browser_replay.py` checks the pages themselves in headless Chromium with no model:
+`tests/agentic/replay_router.mjs` stands in for the model and replays the tool calls and answers of two of those
+recorded runs. It covers the one-click example question, the code check under the answer, the consent card on the
+second site, the read through Al límite's bridge and the request filled in with the five newest contracts. It is
+a check of the pages after a runtime update, not a model run, and anything made with it is a replay.
+
 ### Try it
 
 1. Open <https://al-limite-agent.vercel.app/?ask>.
-2. In *AI model settings*, pick a provider and paste a key (or *Connect with OpenRouter*). The default is hosted
-   Otari with the model `alibaba/qwen3.8-flash`. Use a key with a low spending limit.
-3. Ask, for example: *Does the Ayuntamiento de Ourense have many contracts just under the limit?*
+2. In *AI model settings*, select *Connect with Otari* or *Connect with OpenRouter* (nothing to copy), or pick a
+   provider and paste a key. The default is hosted Otari with the model `alibaba/qwen3.8-flash`. Use a key with a
+   low spending limit.
+3. Ask, for example: *Does the Principado de Asturias have many contracts just under the limit?* The home page
+   has this and two more questions as buttons. Without a key, the question stays typed and the page links to the
+   recorded runs.
 4. Afterwards, delete the setup under *Advanced settings* and close the tab.
 
 A local model works from a local copy of the site (`npm run serve`, then <http://127.0.0.1:8080/?ask>), with
@@ -296,7 +307,8 @@ node tools/agentify/scripts/check_partner.mjs https://al-limite-agent.vercel.app
 ```
 
 `tools/agentify/` holds the skill's build, serve and partner-check scripts (Apache-2.0, `tools/agentify/LICENSE`),
-copied from `cognizant-ai-labs/agentic-web` at commit `e342997`; `tests/agentic/support/` adapts its scripted
+copied from `cognizant-ai-labs/agentic-web`: the runtime and `build_network.mjs` at commit `ddbb57a`
+(11 December 2026), after a first copy at `e342997` (21 November). `tests/agentic/support/` adapts its scripted
 router and fake web for the section 6 tests.
 
 ### Known limits

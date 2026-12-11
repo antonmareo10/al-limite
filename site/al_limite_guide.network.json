@@ -2,6 +2,7 @@
   "metadata": {
     "description": "Ask about any Spanish public body's minor contracts just under the legal limit: figures come only from Al límite's data, with their uncertainty, and code checks every answer.",
     "sample_queries": [
+      "Does the Principado de Asturias have many contracts just under the limit?",
       "Does the Ayuntamiento de Ourense have many contracts just under the limit?",
       "List the 5 most recent contracts of the Diputación Provincial de Ourense just under the limit, with their official links.",
       "Which bodies have the strongest bunching signal for works contracts?",

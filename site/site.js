@@ -13,7 +13,10 @@ import { SESSION } from "./site-actions.js";
 const TEXT = {
   es: {
     greeting: "Puedo buscar cualquier organismo de los datos, darte sus cifras junto al límite con su intervalo de confianza, listar sus contratos con el enlace oficial, explicar el método y abrir su ficha. Las cifras salen siempre de los datos de Al límite, y un programa revisa cada respuesta antes de que la leas.",
-    needs_key: "Para conversar hace falta un modelo de IA: pon tu proveedor y tu clave en «AI model settings», abajo. La clave se queda en tu navegador.",
+    needs_key: "Para conversar hace falta un modelo de IA; la clave se queda en tu navegador.",
+    set_up: "Conéctalo en «AI model settings»",
+    no_key_runs: "¿Sin clave? Mira ejecuciones reales grabadas",
+    typed: "Tu pregunta ya está escrita en el chat.",
     ready: "Agentes conectados a esta página.",
     failed: "Los agentes no se han podido cargar. La web sigue funcionando sin ellos.",
     loading: "Cargando los agentes…",
@@ -32,7 +35,10 @@ const TEXT = {
   },
   en: {
     greeting: "I can look up any body in the data, give you its figures just under the limit with their confidence interval, list its contracts with the official link, explain the method and open its page. Figures always come from Al límite's data, and a program checks every answer before you read it.",
-    needs_key: "Chatting needs an AI model: add your provider and key in “AI model settings” below. The key stays in your browser.",
+    needs_key: "Chatting needs an AI model; your key stays in this browser.",
+    set_up: "Connect one in “AI model settings”",
+    no_key_runs: "No key? See real recorded runs",
+    typed: "Your question is ready in the chat box.",
     ready: "Agents connected to this page.",
     failed: "The agents could not load. The site still works without them.",
     loading: "Loading the agents…",
@@ -58,6 +64,7 @@ export class AssistantMount {
 
   static engine = null;
   static booting = null;
+  static setOpen = null;
 
   /**
    * Wire the buttons that open the panel (any [data-ask], also those the page draws later)
@@ -78,7 +85,14 @@ export class AssistantMount {
         (opener && opener.isConnected ? opener : document.querySelector(".top [data-ask]"))?.focus();
       }
     };
+    AssistantMount.setOpen = setOpen;
     document.addEventListener("click", e => {
+      const q = e.target.closest("[data-question]");
+      if (q) {
+        opener = q;
+        AssistantMount.ask(q.dataset.question);
+        return;
+      }
       const b = e.target.closest("[data-ask]");
       if (!b) return;
       opener = b;
@@ -100,6 +114,73 @@ export class AssistantMount {
     return AssistantMount.booting;
   }
 
+  /**
+   * Tell whether the chat needs the visitor's key before it can answer. This is the same
+   * test as the runtime's "API key required" badge in runtime/ui.js.
+   *
+   * :param engine: The runtime's engine.
+   * :return: True when the site uses a real model, does not pay for it, and has no key.
+   */
+  static needsKey(engine) {
+    return !engine.mockLLM
+      && !engine.publisherFundedLLM
+      && (!engine.byokKey || engine.byokKey === "demo");
+  }
+
+  /**
+   * An example question from the page: open the panel, type the question in the chat and,
+   * when a model is set up, send it. Without a model the question stays typed and the status
+   * line points to the recorded runs.
+   *
+   * :param question: The question's text.
+   */
+  static async ask(question) {
+    const panel = document.querySelector("#assistant");
+    if (panel.hidden) AssistantMount.setOpen(true);
+    const engine = await AssistantMount.start();
+    const input = document.querySelector("#ns-input");
+    if (!engine || !input) return;
+    input.value = question;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.focus();
+    if (AssistantMount.needsKey(engine)) {
+      AssistantMount.status(`${tx().typed} ${tx().needs_key}`, true);
+      return;
+    }
+    document.querySelector("#ns-send")?.click();
+  }
+
+  /**
+   * Write the status line. Without a key it also links to the model settings, which sit
+   * below the chat, and to the recorded runs.
+   *
+   * :param text: The message.
+   * :param noKey: True to add the two links.
+   */
+  static status(text, noKey = false) {
+    const status = document.querySelector("#assistant-status");
+    status.textContent = text;
+    if (!noKey) return;
+    const setUp = document.createElement("a");
+    setUp.href = "#";
+    setUp.textContent = `${tx().set_up} ↓`;
+    setUp.addEventListener("click", e => {
+      e.preventDefault();
+      const settings = document.querySelector("#agent-app .ns-settings");
+      if (!settings) return;
+      settings.open = true;
+      settings.scrollIntoView({ block: "start" });
+      (settings.querySelector("#ns-connect-otari, #ns-connect-openrouter, #ns-key") || settings).focus({ preventScroll: true });
+    });
+    status.append(" ", setUp, " · ");
+    const link = document.createElement("a");
+    link.href = "#/agentes/runs";
+    link.textContent = `${tx().no_key_runs} →`;
+    // On a narrow screen the panel covers the page, so close it to show the runs.
+    link.addEventListener("click", () => { if (innerWidth < 1180) AssistantMount.setOpen(false); });
+    status.append(link);
+  }
+
   static async boot() {
     const status = document.querySelector("#assistant-status");
     status.textContent = tx().loading;
@@ -118,8 +199,8 @@ export class AssistantMount {
       AssistantMount.defaultConsent = engine.onConsent;
       engine.onConsent = AssistantMount.consent;
       AssistantMount.checkEveryAnswer(engine, booted.trace);
-      const needsKey = !engine.mockLLM && (!engine.byokKey || engine.byokKey === "demo");
-      status.textContent = needsKey ? tx().needs_key : tx().ready;
+      const needsKey = AssistantMount.needsKey(engine);
+      AssistantMount.status(needsKey ? tx().needs_key : tx().ready, needsKey);
       if (!needsKey) AssistantMount.greet();
       return engine;
     } catch (error) {
