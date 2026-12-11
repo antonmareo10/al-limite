@@ -26,8 +26,8 @@ to look at the files, not evidence that any contract was split or that anyone di
   as plain JSON on the same request (no event stream, no session id). `GET` returns 405. Batches are refused.
 - **Auth:** none. CORS is open (`*`), so browser agents can call it too.
 
-Any MCP client that takes a URL works, for example `claude mcp add --transport http al-limite <endpoint>`. Without a
-client, use curl:
+Any MCP client that takes a server URL works: add `<endpoint>` as a Streamable HTTP server. Without a client, use
+curl:
 
 ```bash
 curl -s -X POST https://al-limite-agent.vercel.app/api/mcp \

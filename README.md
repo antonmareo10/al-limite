@@ -192,8 +192,8 @@ No JavaScript dependencies and no build step. Python: numpy, pandas, scipy, lxml
   the Open Data Bizkaia data-journalism challenge (November 2026), one of which looked at minor contracts in
   Bizkaia. That pipeline was not reused: this is a new national analysis, written from scratch, with the
   confidence intervals, the fake-threshold check and the verified AI explanations added here.
-- **AI assistance:** the code was written with the help of an AI coding assistant (Claude, Anthropic); every
-  figure on the site is computed by the code and re-checked by an independent recount (`check.py`).
+- **Figures:** every figure on the site is computed by the code and re-checked by an independent recount
+  (`check.py`).
 - The six entries share one Devpost page, which lists all six events.
 
 ## Responsible use
