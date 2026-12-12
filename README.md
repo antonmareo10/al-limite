@@ -20,7 +20,8 @@ install) · **[2½-minute video](https://youtu.be/kv5HzLWF5oY)** ·
 **New on the `agentic-web` branch (from 22 November 2026):** Al límite is also an *open agentic website*
 ([live](https://al-limite-agent.vercel.app/?ask)). Two AI agents answer questions from the site's own data in your
 browser, on your own model and key, and code checks every answer before you read it; other agent sites can run
-the same network and read the same data. See [Agents on the open agentic web](#agents-on-the-open-agentic-web).
+the same network and read the same data. See [Agents on the open agentic web](#agents-on-the-open-agentic-web)
+and the [1:47 video of the agents](https://youtu.be/aWZOPN1iYDk).
 
 Built from scratch on 15–16 November 2026 as a solo student hackathon project. It is one project, entered in
 SLAY HACKS, Code for Change, LaunchPad Hacks, AI OpenBuild, Silicon Valley Buildathon and GenHacks (all on
@@ -218,6 +219,7 @@ what is new is listed here.
   from its [SKILL.md](https://al-limite-agent.vercel.app/skills/al-limite-mcp/SKILL.md)
   ([Agent Skills](https://agentskills.io/specification) format, `site/skills/al-limite-mcp/`).
 - **Network URL** (for other agent sites): `https://al-limite-agent.vercel.app/al_limite_guide`
+- **Video** (1:47, captions): <https://youtu.be/aWZOPN1iYDk> · Devpost: <https://devpost.com/software/al-limite-agents>
 - **Second site, on another origin:** <https://pide-el-expediente.vercel.app/> drafts a request under Spain's
   transparency law to see the files of a body's contracts, and asks Al límite's network for them after the
   visitor agrees on a consent card (`companion/pide-el-expediente/`).
