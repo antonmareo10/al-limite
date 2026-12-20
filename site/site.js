@@ -1,7 +1,8 @@
 // Mounts the Al límite agents in a side panel of the page. Loaded with
 //   <script type="module" src="site.js"></script>
 // The runtime (runtime/, nsdeploy's browser runtime as adapted by the agentify-website skill)
-// boots the first time the visitor opens the panel, so the site itself stays as fast as before.
+// boots once the page has loaded (after the load event, so the first paint is not delayed), and
+// the chat is ready the moment the visitor opens the panel.
 // After each answer, code checks it against what the tools returned in this page and shows the
 // result under the answer (HonestyCheck in honesty.js). No model is involved in that check.
 import { App } from "./app.js";
@@ -102,6 +103,11 @@ export class AssistantMount {
     panel.addEventListener("keydown", e => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) setOpen(false); });
     document.querySelector("#assistant-status").textContent = tx().idle;
     if (/[?&]ask(=|&|$)/.test(location.search)) setOpen(true);
+    // Boot the runtime as soon as the page has loaded, not on the first open. The chat and
+    // the key field are then in the page (hidden) from the start, so the panel shows them
+    // the moment it opens, with no wait.
+    if (document.readyState === "complete") AssistantMount.start();
+    else window.addEventListener("load", () => AssistantMount.start(), { once: true });
   }
 
   /**
