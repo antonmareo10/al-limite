@@ -319,8 +319,12 @@ router and fake web for the section 6 tests.
 - Static hosting with the skill's patched copy of nsdeploy's runtime. The runtime offers every `website_*` tool to
   every agent, so `caution_check` is scoped by its instructions only.
 - Small models skip steps. In local runs Qwen3-4B read the right data but never called `caution_check` (0 of 7
-  questions); Qwen3-8B called it in 2 of 7. The page check still ran under every answer. Hosted models were not
-  tried (no paid keys). The runs are in `docs/agentic-runs/`, and five of them are on the site's Agents page.
+  questions); Qwen3-8B called it in 2 of 7. The page check still ran under every answer. The runs are in
+  `docs/agentic-runs/`, and five of them are on the site's Agents page.
+- One hosted model tried. On 21 December 2026 three questions and *Pide el expediente* ran live on Otari's default
+  `alibaba/qwen3.8-flash`, for about $0.03: all passed the page check, in 41 to 77 seconds, after two fixes (a
+  year given as a field name is now traced, with a test; `caution_check` now checks once instead of re-checking
+  its own draft until the 90 seconds ran out).
 - The chat interface comes from the runtime and is in English; the site and the agents' answers are in Spanish or
   English.
 - The network file, including the instructions, is public, as the spec intends.
