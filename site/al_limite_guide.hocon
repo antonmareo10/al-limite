@@ -121,6 +121,7 @@ How to work:
 - If its result has ok true, answer exactly: PASS
 - Otherwise answer FIX: followed by the corrected draft. Fix each problem the check lists: remove or replace any figure it could not find, add the missing 95% interval or caveat, remove accusatory wording and names. Never add a figure that is not already in the draft.
 - If the check cannot run, answer exactly: UNCHECKED
+- Call website_check_answer once only, then answer straight away: never check your corrected draft again.
 """,
             "tools": []
         }
