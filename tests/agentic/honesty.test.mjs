@@ -81,3 +81,16 @@ test("an amount written with a multiplier must round to a real amount", () => {
   assert.equal(HonestyCheck.check("About €2.4 million went to contracts just under the limit.", l).ok, true);
   assert.equal(HonestyCheck.check("About €3.4 million went to contracts just under the limit.", l).ok, false);
 });
+
+test("a year given as a field name is traced (by_year, hosted model, 21 December 2026)", () => {
+  // look_up_body gives the contracts near the limit by year with the year as the key; a hosted
+  // model wrote "8 in 2023, 17 in 2024 and 13 in 2025" and 2024 was reported as not in the data.
+  const byYear = { ...RESULT, period: ["2023-01-01", "2025-12-31"], by_year: { 2023: { near_limit: 8 }, 2024: { near_limit: 17 }, 2025: { near_limit: 13 } } };
+  const text = "By year, 8 in 2023, 17 in 2024 and 13 in 2025.";
+  const r = HonestyCheck.check(text, HonestyCheck.ledger([byYear], []));
+  assert.deepEqual(r.figures.untraced, []);
+  // A year that is not in the results is still not traced.
+  const other = HonestyCheck.check("By year, 8 in 2023 and 17 in 2019.", HonestyCheck.ledger([byYear], []));
+  assert.deepEqual(other.figures.untraced, ["2019"]);
+});
+

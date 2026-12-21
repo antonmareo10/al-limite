@@ -71,7 +71,11 @@ export class HonestyCheck {
         if (typeof node.ratio_observed_to_expected === "number" && Array.isArray(node.ci95)) {
           ledger.indicators.push({ ratio: node.ratio_observed_to_expected, lo: node.ci95[0], hi: node.ci95[1] });
         }
-        Object.values(node).forEach(walk);
+        for (const [key, value] of Object.entries(node)) {
+          // A year can be a field name ("by_year": {"2024": ...}): it is still a figure the tools gave.
+          if (/^(?:19|20)\d{2}$/.test(key)) addText(key);
+          walk(value);
+        }
       }
     };
     results.forEach(walk);

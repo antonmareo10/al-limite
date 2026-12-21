@@ -208,6 +208,11 @@ export class AssistantMount {
       const needsKey = AssistantMount.needsKey(engine);
       AssistantMount.status(needsKey ? tx().needs_key : tx().ready, needsKey);
       if (!needsKey) AssistantMount.greet();
+      // The ES/EN button changes the page's words: the status line follows it.
+      document.getElementById("lang")?.addEventListener("click", () => {
+        const noKey = AssistantMount.needsKey(engine);
+        AssistantMount.status(noKey ? tx().needs_key : tx().ready, noKey);
+      });
       return engine;
     } catch (error) {
       // The page must keep working without the assistant.
