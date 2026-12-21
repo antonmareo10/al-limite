@@ -121,12 +121,15 @@ test("the second site's one-click questions are its sample queries, in both lang
   }
 });
 
-test("the skill's scripts and runtime are pinned to one upstream commit", async () => {
+test("the skill's runtime and scripts are each pinned to a named upstream commit", async () => {
   const pinned = (await text("tools/agentify/runtime.sha256", REPO)).split("\n")[0];
   const commit = pinned.match(/commit ([0-9a-f]{40})$/)?.[1];
   assert.ok(commit, pinned);
-  assert.ok((await text("tools/agentify/scripts/check_partner.mjs", REPO)).includes(`commit ${commit.slice(0, 7)},`));
-  assert.ok((await text("README.md", REPO)).includes(commit.slice(0, 7)));
+  const readme = await text("README.md", REPO);
+  assert.ok(readme.includes(commit.slice(0, 7)));
+  const scripts = (await text("tools/agentify/scripts/check_partner.mjs", REPO)).match(/\(commit ([0-9a-f]{7}),/)?.[1];
+  assert.ok(scripts, "check_partner.mjs names the commit it was copied from");
+  assert.ok(readme.includes(scripts));
   // Files the runtime gained after the first copy must be in both sites and in the list.
   const listed = (await text("tools/agentify/runtime.sha256", REPO));
   for (const file of ["otari-connect.js", "provider-http-error.js", "trusted-types.js", "enter-key.js"]) {

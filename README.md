@@ -236,7 +236,7 @@ what is new is listed here.
 | MCP server | `site/mcp-server.js`, `site/api/mcp.js` | The six reads over MCP (Streamable HTTP, 2025-06-18), validated with the runtime's own validator |
 | MCP skill | `site/skills/al-limite-mcp/SKILL.md` | What the server does, its tools, examples and limits, for any agent; `tests/agentic/skill.test.mjs` runs every example against the data |
 | Agents page | `site/agentes.*.html`, `site/runs/recorded.json` | How the agents work, and recorded runs built from `docs/agentic-runs/` by `tests/agentic/make_recorded.ps1` |
-| Runtime | `site/runtime/` | nsdeploy's browser runtime as shipped by the skill at upstream commit `ddbb57a` (11 December 2026), byte for byte (`tools/agentify/runtime.sha256`) |
+| Runtime | `site/runtime/` | nsdeploy's browser runtime as shipped by the skill at upstream commit `02f289a` (20 December 2026), byte for byte (`tools/agentify/runtime.sha256`) |
 | Example questions | `site/examples.js` | The one-click questions on the home page; a test looks up every body they name in the data |
 | Publication | `agent-manifest.json`, `links.json`, `agent-mcp.json`, `.well-known/nsdeploy*.json`, `vercel.json` | Manifest with the default router (hosted Otari) and a closed peer policy; CORS on the public files; CSP on the page and the sandbox worker |
 
@@ -309,8 +309,9 @@ node tools/agentify/scripts/check_partner.mjs https://al-limite-agent.vercel.app
 ```
 
 `tools/agentify/` holds the skill's build, serve and partner-check scripts (Apache-2.0, `tools/agentify/LICENSE`),
-copied from `cognizant-ai-labs/agentic-web`: the runtime and `build_network.mjs` at commit `ddbb57a`
-(11 December 2026), after a first copy at `e342997` (21 November). `tests/agentic/support/` adapts its scripted
+copied from `cognizant-ai-labs/agentic-web`: the runtime at commit `02f289a`
+(20 December 2026), for its fix to Connect with Otari, and the scripts at commit `ddbb57a` (11 December 2026),
+which built the network files; the first copy was at `e342997` (21 November). `tests/agentic/support/` adapts its scripted
 router and fake web for the section 6 tests.
 
 ### Known limits
