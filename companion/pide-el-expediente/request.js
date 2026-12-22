@@ -137,6 +137,9 @@ class RequestPage {
 
   applyLang() {
     document.documentElement.lang = this.lang;
+    document.title = this.lang === "es"
+      ? "Pide el expediente · solicitud de acceso a contratos menores"
+      : "Pide el expediente · request access to minor contracts";
     document.querySelectorAll("[data-es]").forEach(el => { el.textContent = el.dataset[this.lang]; });
     document.getElementById("facts").innerHTML = "";
     for (const f of this.facts()) {
