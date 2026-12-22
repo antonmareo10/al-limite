@@ -1,3 +1,19 @@
+# Al límite agents
+
+**Ask whether your own public body's no-tender contracts pile up just under the legal limit. Agents in your browser answer from open data, code checks every figure, and a second site drafts the request for the files.**
+
+This branch (`agentic-web`) is the entry to the Open Agentic Web Challenge.
+
+- Site: <https://al-limite-agent.vercel.app/> · recorded runs, no key needed: <https://al-limite-agent.vercel.app/#/agentes/runs>
+- Second site, on another origin: <https://pide-el-expediente.vercel.app/>
+- Video (1:47, captions): <https://youtu.be/aWZOPN1iYDk> · Devpost: <https://devpost.com/software/al-limite-agents>
+- Network file: `https://al-limite-agent.vercel.app/al_limite_guide.network.json` · MCP: `https://al-limite-agent.vercel.app/api/mcp`
+- What is new for the challenge, file by file: [Agents on the open agentic web](#agents-on-the-open-agentic-web). `npm test` runs 60 tests, 9 of them the specification's section 6 checks. The challenge's own checker passes on the live site (26 passed, 0 failed, 2 informational, 22 December 2026): [docs/conformance/](docs/conformance/).
+
+The rest of this README describes the original site without agents (15–16 November 2026), still live at <https://al-limite-two.vercel.app/>.
+
+---
+
 # Al límite
 
 **A watchdog for Spanish minor public contracts that land just under the legal limit.**
