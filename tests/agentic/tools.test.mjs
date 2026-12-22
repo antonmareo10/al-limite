@@ -138,8 +138,8 @@ test("the Agents page exists in both languages and its recorded runs come from d
   const rec = await raw("runs/recorded.json");
   assert.ok(rec.runs.length >= 3);
   const runs = [];
-  for (const dir of ["qwen3-8b-site", "qwen3-8b-site-2", "qwen3-8b-second-site", "qwen3-4b-site-same-chat"]) {
-    const r = JSON.parse(await readFile(new URL(`../../docs/agentic-runs/2026-11-22/${dir}/run.json`, import.meta.url), "utf8"));
+  for (const dir of ["2026-12-22/otari-qwen3.8-flash-site-no-key", ...["qwen3-8b-site", "qwen3-8b-site-2", "qwen3-8b-second-site", "qwen3-4b-site-same-chat"].map(d => `2026-11-22/${d}`)]) {
+    const r = JSON.parse(await readFile(new URL(`../../docs/agentic-runs/${dir}/run.json`, import.meta.url), "utf8"));
     runs.push(...r.turns);
   }
   for (const shown of rec.runs) {

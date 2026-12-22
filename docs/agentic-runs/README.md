@@ -1,5 +1,22 @@
 # Recorded agent runs
 
+## 22 December 2026: the live site, with no key
+
+`2026-12-22/otari-qwen3.8-flash-site-no-key/` holds the three example questions of the home page, asked on the
+live site by `tests/agentic/browser_run.py --router none` as a first-time visitor with no key. The page sent them
+to the site's own router (`site/api/llm/chat/completions.js`), which calls the model the site pays for,
+`alibaba/qwen3.8-flash`, through Otari's EU endpoint. A new page for each question; nothing was edited.
+
+| Question | Time | Page check |
+|---|---|---|
+| Does the Principado de Asturias have many contracts just under the limit? | 46 s | pass: 19 of 19 figures found in the data read |
+| Is the wall at 15,000 euros just a taste for round numbers? | 40 s | pass: 53 of 53 |
+| List the 5 most recent contracts of the Diputación Provincial de Ourense just under the limit, with their official links. | 43 s | pass: 39 of 39 |
+
+The Agents page shows these three first.
+
+## 22 November 2026: small open models on a laptop
+
 Real runs of the agents in headless Chromium, recorded with `tests/agentic/browser_run.py` on 22 November 2026,
 against open models served locally by llama.cpp (Vulkan, laptop integrated GPU) with no paid API. Each `run.json`
 holds the question, the answer as the page showed it, the stamp under it, and every agent, model call and tool
@@ -24,4 +41,4 @@ The `qwen3-4b-site-same-chat` run used an earlier page check that counted every 
 the check counts only what the tools returned for each answer, so figures repeated from an earlier answer are
 flagged too. The verdicts in that run (missing caveat) do not depend on that change.
 
-To rebuild the five runs shown on the site's Agents page: `powershell -File tests/agentic/make_recorded.ps1`.
+To rebuild the eight runs shown on the site's Agents page: `powershell -File tests/agentic/make_recorded.ps1`.

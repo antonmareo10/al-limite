@@ -1,0 +1,432 @@
+{
+ "site": "https://al-limite-agent.vercel.app/?ask",
+ "router": "none",
+ "model": "none",
+ "started": "2026-12-22T18:48:52+0100",
+ "turns": [
+  {
+   "question": "Does the Principado de Asturias have many contracts just under the limit?",
+   "seconds": 46.3,
+   "answer": "For the Principado de Asturias as a whole (all the bodies sharing its tax id, 500 minor contracts analysed, 2023–2025), yes: 38 contracts sit just under the 15,000 euro limit for services and supplies, against about 10.2 you would expect from the amounts nearby — 3.7 times the expected number (95% interval 2.4 to 5.8): a bunching signal, the strongest level on the site.\n\nOn works (40,000 euro limit) there are 4 contracts just under the limit against 0.6 expected — 6.7 times the expected number (95% interval 1.1 to 45.5): no level is assigned, because the sample is too small (7 contracts in the two bands), so this figure is very uncertain.\n\nWithin the Administration, 5 contracting bodies share that tax id; the Gerencia del Área Sanitaria VI del Servicio de Salud del Principado de Asturias also carries a bunching signal on its own page.\n\nThis is a statistical signal, a reason to look at the files: it is not proof that any contract was split or that anyone did wrong. Concentrations can also come from market prices, fixed budget lines or genuinely separate needs.\n\nDo you want the list of those contracts just under the limit with their official records, or to open the Principado's page?",
+   "honesty_badge": "✓ CHECKED BY CODE 19 of 19 figures found in the data read for this answer · confidence interval given · says it is not proof · no accusatory wording or names",
+   "trace": [
+    {
+     "t": 1797961737942,
+     "kind": "agent",
+     "agent": "al_limite_guide",
+     "network": "al_limite_guide",
+     "origin": "al-limite-agent.vercel.app"
+    },
+    {
+     "t": 1797961740181,
+     "kind": "model_call",
+     "by": "al_limite_guide",
+     "ms": 2236,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961740346,
+     "kind": "tool",
+     "by": "al_limite_guide",
+     "tool": "website_look_up_body",
+     "args": {
+      "query": "Principado de Asturias"
+     },
+     "ms": 163,
+     "result": "{\"action\":\"https://al-limite-agent.vercel.app/al_limite_guide#look_up_body\",\"requestId\":\"c008d466-2071-431c-8cf6-34a6fabdca4e:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"body\":{\"id\":\"EQ8350064E\",\"name\":\"Principado de Asturias\",\"kind\":\"enti",
+     "status": "ok"
+    },
+    {
+     "t": 1797961746690,
+     "kind": "model_call",
+     "by": "al_limite_guide",
+     "ms": 6344,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961746691,
+     "kind": "agent",
+     "agent": "caution_check",
+     "network": "al_limite_guide",
+     "origin": "al-limite-agent.vercel.app"
+    },
+    {
+     "t": 1797961751706,
+     "kind": "model_call",
+     "by": "caution_check",
+     "ms": 5015,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961751944,
+     "kind": "tool",
+     "by": "caution_check",
+     "tool": "website_check_answer",
+     "args": {
+      "answer": "For the Principado de Asturias as a whole (all the bodies sharing its tax id, 500 minor contracts analysed, 2023-2025), yes: 38 contracts sit just under the 15,000 euro limit for services and supplies, against about 10.2 you would expect from the amounts nearby - 3.7 times the expected number (95% interval 2.4 to 5.8): a bunching signal, the strongest level on the site.\n\nOn works (40,000 euro limit) there are 4 contracts just under the limit against 0.6 expected: 6.7 times (95% interval 1.1 to 45.5), but the sample is too small (only 7 contracts in the two bands), so no level is assigned and the figure is very uncertain.\n\nWithin the Administration, 5 contracting bodies share that tax id; the Gerencia del Área Sanitaria VI del Servicio de Salud del Principado de Asturias also carries a bunching signal on its own page.\n\nThis is a statistical signal, a reason to look at the files: it is not proof that any contract was split or that anyone did wrong. Concentrations can also come from market prices, fixed budget lines or genuinely separate needs.\n\nDo you want the list of those contracts just under the limit with their official records, or to open the Principado's page?",
+      "body_ids": [
+       "EQ8350064E"
+      ],
+      "question": "Does the Principado de Asturias have many contracts just under the limit?"
+     },
+     "ms": 237,
+     "result": "{\"action\":\"https://al-limite-agent.vercel.app/al_limite_guide#check_answer\",\"requestId\":\"fd601462-02ee-4288-8f5b-6ed0ac2dc620:0\",\"status\":\"succeeded\",\"result\":{\"ok\":false,\"verdict\":\"fail\",\"figures\":{\"found\":19,\"traced\":19,\"untraced\":[]},\"in",
+     "status": "ok"
+    },
+    {
+     "t": 1797961767322,
+     "kind": "model_call",
+     "by": "caution_check",
+     "ms": 15378,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961767496,
+     "kind": "tool",
+     "by": "caution_check",
+     "tool": "website_check_answer",
+     "args": {
+      "answer": "placeholder",
+      "body_ids": [
+       "EQ8350064E"
+      ],
+      "question": "Does the Principado de Asturias have many contracts just under the limit?"
+     },
+     "ms": 174,
+     "result": "{\"action\":\"https://al-limite-agent.vercel.app/al_limite_guide#check_answer\",\"requestId\":\"37cecf58-8b55-4c37-bbb7-5db4abf39509:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"verdict\":\"pass\",\"figures\":{\"found\":0,\"traced\":0,\"untraced\":[]},\"inter",
+     "status": "ok"
+    },
+    {
+     "t": 1797961777082,
+     "kind": "model_call",
+     "by": "caution_check",
+     "ms": 9585,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961777084,
+     "kind": "tool",
+     "by": "al_limite_guide",
+     "tool": "caution_check",
+     "args": {
+      "request": "Question: \"Does the Principado de Asturias have many contracts just under the limit?\" Body ids: EQ8350064E. Draft: For the Principado de Asturias as a whole (all the bodies sharing its tax id, 500 minor contracts analysed, 2023-2025), yes: 38 contracts sit just under the 15,000 euro limit for services and supplies, against about 10.2 you would expect from the amounts nearby - 3.7 times the expected number (95% interval 2.4 to 5.8): a bunching signal, the strongest level on the site.\n\nOn works (40,000 euro limit) there are 4 contracts just under the limit against 0.6 expected: 6.7 times (95% interval 1.1 to 45.5), but the sample is too small (only 7 contracts in the two bands), so no level is assigned and the figure is very uncertain.\n\nWithin the Administration, 5 contracting bodies share that tax id; the Gerencia del Área Sanitaria VI del Servicio de Salud del Principado de Asturias also carries a bunching signal on its own page.\n\nThis is a statistical signal, a reason to look at the files: it is not proof that any contract was split or that anyone did wrong. Concentrations can also come from market prices, fixed budget lines or genuinely separate needs.\n\nDo you want the list of those contracts just under the limit with their official records, or to open the Principado's page?"
+     },
+     "ms": 30394,
+     "result": "{\"cruse\":1,\"text\":\"FIX: For the Principado de Asturias as a whole (all the bodies sharing its tax id, 500 minor contracts analysed, 2023-2025), yes: 38 contracts sit just under the 15,000 euro limit for services and supplies, against about ",
+     "status": "ok"
+    },
+    {
+     "t": 1797961781809,
+     "kind": "model_call",
+     "by": "al_limite_guide",
+     "ms": 4725,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961781813,
+     "kind": "honesty_check",
+     "verdict": "pass",
+     "figures": {
+      "found": 19,
+      "traced": 19,
+      "untraced": []
+     },
+     "problems": []
+    }
+   ]
+  },
+  {
+   "question": "Is the wall at 15,000 euros just a taste for round numbers?",
+   "seconds": 40.1,
+   "answer": "Not on the site's own test. The \"fake limit\" check recomputes the same measure with an invented limit every 500 euros from 7,000 to 18,000; a plain taste for round numbers would also produce peaks at 10,000 or 12,000. It does not: the ratio is 0.61 times the expected number (95% interval 0.61 to 0.62) at 10,000, and 0.77 (95% interval 0.76 to 0.78) at 12,000; it rises to 1.51 (95% interval 1.49 to 1.53) at 14,500, and reaches 3.59 (95% interval 3.56 to 3.63) exactly at the 15,000 legal limit, before collapsing to 0.03 (95% interval 0.03 to 0.03) at 16,000 and 0.03 (95% interval 0.03 to 0.03) at 17,000.\n\nWorks (services rule vs works rule) show the same shape at their own higher limit: 4.25 (95% interval 4.15 to 4.35). The December share is 10.6% of near-limit contracts against 9.5% of all contracts, and the ratio holds across the years: 3.58 (3.52 to 3.65) in 2023, 3.58 (3.52 to 3.64) in 2024 and 3.61 (3.55 to 3.67) in 2025.\n\nThis is a statistical signal for where to look, not proof that any contract was split or that anyone did wrong; it can also reflect market prices, fixed budgets or separate needs. Figures cover bodies publishing on Spain's national platform only.",
+   "honesty_badge": "✓ CHECKED BY CODE 53 of 53 figures found in the data read for this answer · confidence interval given · says it is not proof · no accusatory wording or names",
+   "trace": [
+    {
+     "t": 1797961786571,
+     "kind": "agent",
+     "agent": "al_limite_guide",
+     "network": "al_limite_guide",
+     "origin": "al-limite-agent.vercel.app"
+    },
+    {
+     "t": 1797961789291,
+     "kind": "model_call",
+     "by": "al_limite_guide",
+     "ms": 2717,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961789295,
+     "kind": "tool",
+     "by": "al_limite_guide",
+     "tool": "website_get_national_overview",
+     "args": {},
+     "ms": 2,
+     "result": "{\"action\":\"https://al-limite-agent.vercel.app/al_limite_guide#get_national_overview\",\"requestId\":\"f5b2617d-bd6b-47b8-9dba-684c4f072a19:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"period\":[\"2023-01-01\",\"2025-12-31\"],\"contracting_bodies\":766",
+     "status": "ok"
+    },
+    {
+     "t": 1797961804197,
+     "kind": "model_call",
+     "by": "al_limite_guide",
+     "ms": 14902,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961804198,
+     "kind": "agent",
+     "agent": "caution_check",
+     "network": "al_limite_guide",
+     "origin": "al-limite-agent.vercel.app"
+    },
+    {
+     "t": 1797961810546,
+     "kind": "model_call",
+     "by": "caution_check",
+     "ms": 6348,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961810547,
+     "kind": "tool",
+     "by": "caution_check",
+     "tool": "website_get_national_overview",
+     "args": {},
+     "ms": 0,
+     "result": "{\"action\":\"https://al-limite-agent.vercel.app/al_limite_guide#get_national_overview\",\"requestId\":\"48e78828-c93b-4336-8084-4f7ca412425e:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"period\":[\"2023-01-01\",\"2025-12-31\"],\"contracting_bodies\":766",
+     "status": "ok"
+    },
+    {
+     "t": 1797961810674,
+     "kind": "tool",
+     "by": "caution_check",
+     "tool": "website_check_answer",
+     "args": {
+      "answer": "Not on the site's own test. The 'fake limit' check recomputes the same measure with an invented limit every 500 euros from 7,000 to 18,000; a plain taste for round numbers would also produce peaks at 10,000 or 12,000. It does not: the ratio is 0.61 (95% interval 0.61 to 0.62) at 10,000 and 0.77 (0.76 to 0.78) at 12,000, rises to 1.51 (1.49 to 1.53) at 14,500, and reaches 3.59 (3.56 to 3.63) exactly at the 15,000 legal limit, before collapsing to 0.03 above it. Works show the same shape at their own higher limit: 4.25 (4.15 to 4.35). The December share is 10.6% of near-limit contracts against 9.5% of all contracts, and the ratio holds across 2023, 2024 and 2025 (3.58, 3.58, 3.61). This is a statistical signal for where to look, not proof that any contract was split or that anyone did wrong.",
+      "question": "Is the wall at 15,000 euros just a taste for round numbers?"
+     },
+     "ms": 127,
+     "result": "{\"action\":\"https://al-limite-agent.vercel.app/al_limite_guide#check_answer\",\"requestId\":\"9e98cf66-1ff2-46d6-9147-5391809945a3:0\",\"status\":\"succeeded\",\"result\":{\"ok\":false,\"verdict\":\"fail\",\"figures\":{\"found\":34,\"traced\":34,\"untraced\":[]},\"in",
+     "status": "ok"
+    },
+    {
+     "t": 1797961819077,
+     "kind": "model_call",
+     "by": "caution_check",
+     "ms": 8402,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961819078,
+     "kind": "tool",
+     "by": "al_limite_guide",
+     "tool": "caution_check",
+     "args": {
+      "request": "Question: \"Is the wall at 15,000 euros just a taste for round numbers?\" Body ids: none (national figures). Draft: \"Not on the site's own test. The 'fake limit' check recomputes the same measure with an invented limit every 500 euros from 7,000 to 18,000; a plain taste for round numbers would also produce peaks at 10,000 or 12,000. It does not: the ratio is 0.61 (95% interval 0.61 to 0.62) at 10,000 and 0.77 (0.76 to 0.78) at 12,000, rises to 1.51 (1.49 to 1.53) at 14,500, and reaches 3.59 (3.56 to 3.63) exactly at the 15,000 legal limit, before collapsing to 0.03 above it. Works show the same shape at their own higher limit: 4.25 (4.15 to 4.35). The December share is 10.6% of near-limit contracts against 9.5% of all contracts, and the ratio holds across 2023, 2024 and 2025 (3.58, 3.58, 3.61). This is a statistical signal for where to look, not proof that any contract was split or that anyone did wrong.\""
+     },
+     "ms": 14881,
+     "result": "{\"cruse\":1,\"text\":\"FIX:\\nNot on the site's own test. The 'fake limit' check recomputes the same measure with an invented limit every 500 euros from 7,000 to 18,000; a plain taste for round numbers would also produce peaks at 10,000 or 12,00",
+     "status": "ok"
+    },
+    {
+     "t": 1797961824986,
+     "kind": "model_call",
+     "by": "al_limite_guide",
+     "ms": 5907,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961824990,
+     "kind": "honesty_check",
+     "verdict": "pass",
+     "figures": {
+      "found": 53,
+      "traced": 53,
+      "untraced": []
+     },
+     "problems": []
+    }
+   ]
+  },
+  {
+   "question": "List the 5 most recent contracts of the Diputación Provincial de Ourense just under the limit, with their official links.",
+   "seconds": 43.2,
+   "answer": "Presidencia de la Diputación Provincial de Ourense — the 5 most recent contracts just under the €15,000 limit for services and supplies (192 such contracts in total, 2023–2025):\n\n2025-12-29 — €14,100 — SERV/MEN/2025000955 — Awardee CC — business services (CPV 79) — official record\n2025-12-17 — €14,940 — SERV/MEN/2025000938 — Awardee Q — recreational/cultural/sporting services (CPV 92) — official record\n2025-12-16 — €14,525 — SERV/MEN/2025000907 — Awardee M — IT services (CPV 72) — official record\n2025-12-10 — €14,995 — SERV/MEN/2025000908 — Awardee R — recreational/cultural/sporting services (CPV 92) — official record\n2025-12-04 — €14,500 — SERV/MEN/2025000900 — Awardee BY — architectural/engineering services (CPV 71) — official record\n\nIts indicator: 4.17 times the expected number of contracts just under the limit for services and supplies (95% interval 3.43 to 5.08): a bunching signal. For works (limit €40,000): 6.45 times expected (95% interval 4.66 to 8.96): also a bunching signal.\n\nThis is a statistical signal — a reason to look at the files, not proof that any contract was split or that anyone did wrong. Amounts exclude taxes; awardees are shown only as letters (names are in each official record). Body page",
+   "honesty_badge": "✓ CHECKED BY CODE 39 of 39 figures found in the data read for this answer · confidence interval given · says it is not proof · no accusatory wording or names",
+   "trace": [
+    {
+     "t": 1797961831536,
+     "kind": "agent",
+     "agent": "al_limite_guide",
+     "network": "al_limite_guide",
+     "origin": "al-limite-agent.vercel.app"
+    },
+    {
+     "t": 1797961833602,
+     "kind": "model_call",
+     "by": "al_limite_guide",
+     "ms": 2064,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961833859,
+     "kind": "tool",
+     "by": "al_limite_guide",
+     "tool": "website_look_up_body",
+     "args": {
+      "query": "Diputación Provincial de Ourense"
+     },
+     "ms": 255,
+     "result": "{\"action\":\"https://al-limite-agent.vercel.app/al_limite_guide#look_up_body\",\"requestId\":\"35b6b66b-8c7a-4ebb-a884-1bb804531df7:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"body\":{\"id\":\"30493020087682\",\"name\":\"Presidencia de la Diputación Pro",
+     "status": "ok"
+    },
+    {
+     "t": 1797961838491,
+     "kind": "model_call",
+     "by": "al_limite_guide",
+     "ms": 4631,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961838492,
+     "kind": "tool",
+     "by": "al_limite_guide",
+     "tool": "website_list_contracts_near_limit",
+     "args": {
+      "id": "30493020087682",
+      "limit": 5
+     },
+     "ms": 1,
+     "result": "{\"action\":\"https://al-limite-agent.vercel.app/al_limite_guide#list_contracts_near_limit\",\"requestId\":\"727a05ac-e947-4ebe-868b-205b4aae074b:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"body\":{\"id\":\"30493020087682\",\"name\":\"Presidencia de la D",
+     "status": "ok"
+    },
+    {
+     "t": 1797961847580,
+     "kind": "model_call",
+     "by": "al_limite_guide",
+     "ms": 9088,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961847581,
+     "kind": "agent",
+     "agent": "caution_check",
+     "network": "al_limite_guide",
+     "origin": "al-limite-agent.vercel.app"
+    },
+    {
+     "t": 1797961851666,
+     "kind": "model_call",
+     "by": "caution_check",
+     "ms": 4084,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961851667,
+     "kind": "tool",
+     "by": "caution_check",
+     "tool": "website_look_up_body",
+     "args": {
+      "id": "30493020087682"
+     },
+     "ms": 1,
+     "result": "{\"action\":\"https://al-limite-agent.vercel.app/al_limite_guide#look_up_body\",\"requestId\":\"fc7a4126-b1aa-4633-ae54-2ca14ea3a193:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"body\":{\"id\":\"30493020087682\",\"name\":\"Presidencia de la Diputación Pro",
+     "status": "ok"
+    },
+    {
+     "t": 1797961851668,
+     "kind": "tool",
+     "by": "caution_check",
+     "tool": "website_list_contracts_near_limit",
+     "args": {
+      "id": "30493020087682",
+      "rule": "services_and_supplies",
+      "limit": 5
+     },
+     "ms": 1,
+     "result": "{\"action\":\"https://al-limite-agent.vercel.app/al_limite_guide#list_contracts_near_limit\",\"requestId\":\"3be7f38e-5d4b-4c6e-a794-8da8b7729de3:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"body\":{\"id\":\"30493020087682\",\"name\":\"Presidencia de la D",
+     "status": "ok"
+    },
+    {
+     "t": 1797961860807,
+     "kind": "model_call",
+     "by": "caution_check",
+     "ms": 9139,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961860950,
+     "kind": "tool",
+     "by": "caution_check",
+     "tool": "website_check_answer",
+     "args": {
+      "question": "List the 5 most recent contracts of the Diputación Provincial de Ourense just under the limit, with their official links.",
+      "body_ids": [
+       "30493020087682"
+      ],
+      "answer": "Presidencia de la Diputación Provincial de Ourense — 5 most recent contracts just under the €15,000 limit for services and supplies (192 such contracts in total, 2023–2025):\n\n1. 2025-12-29 — €14,100 — SERV/MEN/2025000955 — Awardee CC — business services (CPV 79) — official record: https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=BfC3o5kPCbkzjChw4z%2FXvw%3D%3D\n2. 2025-12-17 — €14,940 — SERV/MEN/2025000938 — Awardee Q — recreational/cultural/sporting services (CPV 92) — https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=IEC2KJVTWpVWhbmkna2nXQ%3D%3D\n3. 2025-12-16 — €14,525 — SERV/MEN/2025000907 — Awardee M — IT services (CPV 72) — https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=V2%2BZ86R2iotQFSeKCRun4Q%3D%3D\n4. 2025-12-10 — €14,995 — SERV/MEN/2025000908 — Awardee R — recreational/cultural/sporting services (CPV 92) — https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=I2bYu%2F%2FjY6ReKgd8LfVV9g%3D%3D\n5. 2025-12-04 — €14,500 — SERV/MEN/2025000900 — Awardee BY — architectural/engineering services (CPV 71) — https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=xUihmNyXZKU36J9Lctlsuw%3D%3D\n\nIts indicator for services and supplies: 4.17 times the expected number of contracts just under the limit (95% interval 3.43 to 5.08): a bunching signal. For works (limit €40,000): 6.45 times expected (95% interval 4.66 to 8.96): also a bunching signal.\n\nThis is a statistical signal, a reason to look at the files, not proof that any contract was split or that anyone did wrong. Amounts exclude taxes; awardees are shown only as letters, their names are in each official record. Body page: https://al-limite-agent.vercel.app/#/u/30493020087682"
+     },
+     "ms": 143,
+     "result": "{\"action\":\"https://al-limite-agent.vercel.app/al_limite_guide#check_answer\",\"requestId\":\"80ebfa5c-2bf2-4f94-a2d1-17f078ab11fa:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"verdict\":\"pass\",\"figures\":{\"found\":39,\"traced\":39,\"untraced\":[]},\"int",
+     "status": "ok"
+    },
+    {
+     "t": 1797961863966,
+     "kind": "model_call",
+     "by": "caution_check",
+     "ms": 3016,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961863968,
+     "kind": "tool",
+     "by": "al_limite_guide",
+     "tool": "caution_check",
+     "args": {
+      "request": "List the 5 most recent contracts of the Diputación Provincial de Ourense just under the limit, with their official links. Body id: 30493020087682. Draft: Presidencia de la Diputación Provincial de Ourense — 5 most recent contracts just under the €15,000 limit for services and supplies (192 such contracts in total, 2023–2025):\n\n1. 2025-12-29 — €14,100 — SERV/MEN/2025000955 — Awardee CC — business services (CPV 79) — official record: https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=BfC3o5kPCbkzjChw4z%2FXvw%3D%3D\n2. 2025-12-17 — €14,940 — SERV/MEN/2025000938 — Awardee Q — recreational/cultural/sporting services (CPV 92) — https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=IEC2KJVTWpVWhbmkna2nXQ%3D%3D\n3. 2025-12-16 — €14,525 — SERV/MEN/2025000907 — Awardee M — IT services (CPV 72) — https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=V2%2BZ86R2iotQFSeKCRun4Q%3D%3D\n4. 2025-12-10 — €14,995 — SERV/MEN/2025000908 — Awardee R — recreational/cultural/sporting services (CPV 92) — https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=I2bYu%2F%2FjY6ReKgd8LfVV9g%3D%3D\n5. 2025-12-04 — €14,500 — SERV/MEN/2025000900 — Awardee BY — architectural/engineering services (CPV 71) — https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=xUihmNyXZKU36J9Lctlsuw%3D%3D\n\nIts indicator for services and supplies: 4.17 times the expected number of contracts just under the limit (95% interval 3.43 to 5.08): a bunching signal. For works (limit €40,000): 6.45 times expected (95% interval 4.66 to 8.96): also a bunching signal.\n\nThis is a statistical signal, a reason to look at the files, not proof that any contract was split or that anyone did wrong. Amounts exclude taxes; awardees are shown only as letters, their names are in each official record. Body page: https://al-limite-agent.vercel.app/#/u/30493020087682"
+     },
+     "ms": 16387,
+     "result": "{\"cruse\":1,\"text\":\"PASS\",\"presentation\":null,\"source\":{\"origin\":\"al-limite-agent.vercel.app\",\"network\":\"al_limite_guide\",\"agent\":\"caution_check\",\"invocation\":\"cruse-2\"}}",
+     "status": "ok"
+    },
+    {
+     "t": 1797961872599,
+     "kind": "model_call",
+     "by": "al_limite_guide",
+     "ms": 8631,
+     "status": "ok",
+     "error": null
+    },
+    {
+     "t": 1797961872601,
+     "kind": "honesty_check",
+     "verdict": "pass",
+     "figures": {
+      "found": 39,
+      "traced": 39,
+      "untraced": []
+     },
+     "problems": []
+    }
+   ]
+  }
+ ],
+ "console_errors": []
+}

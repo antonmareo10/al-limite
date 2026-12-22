@@ -4,11 +4,11 @@
 
 This branch (`agentic-web`) is the entry to the Open Agentic Web Challenge.
 
-- Site: <https://al-limite-agent.vercel.app/> · recorded runs, no key needed: <https://al-limite-agent.vercel.app/#/agentes/runs>
+- Site: <https://al-limite-agent.vercel.app/>. The chat needs no key: the site pays for a small hosted model, within a daily limit. Recorded runs: <https://al-limite-agent.vercel.app/#/agentes/runs>
 - Second site, on another origin: <https://pide-el-expediente.vercel.app/>
 - Video (1:47, captions): <https://youtu.be/aWZOPN1iYDk> · Devpost: <https://devpost.com/software/al-limite-agents>
 - Network file: `https://al-limite-agent.vercel.app/al_limite_guide.network.json` · MCP: `https://al-limite-agent.vercel.app/api/mcp`
-- What is new for the challenge, file by file: [Agents on the open agentic web](#agents-on-the-open-agentic-web). `npm test` runs 60 tests, 9 of them the specification's section 6 checks. The challenge's own checker passes on the live site (26 passed, 0 failed, 2 informational, 22 December 2026): [docs/conformance/](docs/conformance/).
+- What is new for the challenge, file by file: [Agents on the open agentic web](#agents-on-the-open-agentic-web). `npm test` runs 63 tests, 9 of them the specification's section 6 checks. The challenge's own checker passes on the live site (27 passed, 0 failed, 1 informational, 22 December 2026, with a real model answering through the site's router): [docs/conformance/](docs/conformance/).
 
 The rest of this README describes the original site without agents (15–16 November 2026), still live at <https://al-limite-two.vercel.app/>.
 
@@ -35,7 +35,8 @@ install) · **[2½-minute video](https://youtu.be/kv5HzLWF5oY)** ·
 
 **New on the `agentic-web` branch (from 22 November 2026):** Al límite is also an *open agentic website*
 ([live](https://al-limite-agent.vercel.app/?ask)). Two AI agents answer questions from the site's own data in your
-browser, on your own model and key, and code checks every answer before you read it; other agent sites can run
+browser, on a small hosted model the site pays for or on your own model and key, and code checks every answer
+before you read it; other agent sites can run
 the same network and read the same data. See [Agents on the open agentic web](#agents-on-the-open-agentic-web)
 and the [1:47 video of the agents](https://youtu.be/aWZOPN1iYDk).
 
@@ -254,11 +255,17 @@ what is new is listed here.
 | Agents page | `site/agentes.*.html`, `site/runs/recorded.json` | How the agents work, and recorded runs built from `docs/agentic-runs/` by `tests/agentic/make_recorded.ps1` |
 | Runtime | `site/runtime/` | nsdeploy's browser runtime as shipped by the skill at upstream commit `02f289a` (20 December 2026), byte for byte (`tools/agentify/runtime.sha256`) |
 | Example questions | `site/examples.js` | The one-click questions on the home page; a test looks up every body they name in the data |
-| Publication | `agent-manifest.json`, `links.json`, `agent-mcp.json`, `.well-known/nsdeploy*.json`, `vercel.json` | Manifest with the default router (hosted Otari) and a closed peer policy; CORS on the public files; CSP on the page and the sandbox worker |
+| Site-funded router | `site/api/llm/chat/completions.js` | The default router for visitors without a key (spec section 4, `publisher_funded`): only this site's pages, one model, short answers and a daily limit; the key stays on the server |
+| Publication | `agent-manifest.json`, `links.json`, `agent-mcp.json`, `.well-known/nsdeploy*.json`, `vercel.json` | Manifest with the default router (the site's own, paid by the site; a visitor's own key goes to hosted Otari) and a closed peer policy; CORS on the public files; CSP on the page and the sandbox worker |
 
-The agents run in the visitor's browser. Their model calls go to the provider the visitor picks in
-*AI model settings*, with the visitor's key, which stays in that browser; the page data they read goes there too.
-No server of this project sees the conversation.
+The agents run in the visitor's browser. Without a key of the visitor's own, their model calls go through the
+site's router (`site/api/llm/chat/completions.js`) to a small hosted model the site pays for
+(`alibaba/qwen3.8-flash`, through Otari's EU endpoint), with the page data they read; the router does not log
+the conversation, only a provider's error if one happens. Its key is a Vercel environment variable, capped at $5 a month by the provider, for that one
+model only and with no tools. The function serves only this site's own pages (any other origin gets 403), forces
+the model and a 900-token reply, and stops at 1,500 calls a day and 60 per visitor an hour, counted in memory on
+each instance. With a key of the visitor's own, set in *AI model settings*, the calls go straight to the provider
+the visitor picks, the key stays in that browser, and nothing goes through any server of this project.
 
 ### The honesty check
 
@@ -301,14 +308,12 @@ a check of the pages after a runtime update, not a model run, and anything made 
 
 ### Try it
 
-1. Open <https://al-limite-agent.vercel.app/?ask>.
-2. In *AI model settings*, select *Connect with Otari* or *Connect with OpenRouter* (nothing to copy), or pick a
-   provider and paste a key. The default is hosted Otari with the model `alibaba/qwen3.8-flash`. Use a key with a
-   low spending limit.
-3. Ask, for example: *Does the Principado de Asturias have many contracts just under the limit?* The home page
-   has this and two more questions as buttons. Without a key, the question stays typed and the page links to the
-   recorded runs.
-4. Afterwards, delete the setup under *Advanced settings* and close the tab.
+1. Open <https://al-limite-agent.vercel.app/> and select one of the example questions, for example *Does the
+   Principado de Asturias have many contracts just under the limit?* No key is needed: the site pays for a small
+   hosted model, within a daily limit. An answer takes about a minute.
+2. To use your own model instead, open *AI model settings* and select *Connect with Otari* or *Connect with
+   OpenRouter* (nothing to copy), or pick a provider and paste a key. Use a key with a low spending limit, and
+   afterwards delete the setup under *Advanced settings* and close the tab.
 
 A local model works from a local copy of the site (`npm run serve`, then <http://127.0.0.1:8080/?ask>), with
 *Provider URL* `http://127.0.0.1:8089/v1`, *Model* `qwen3-4b` and any key text, against a llama.cpp server started
@@ -336,11 +341,14 @@ router and fake web for the section 6 tests.
   every agent, so `caution_check` is scoped by its instructions only.
 - Small models skip steps. In local runs Qwen3-4B read the right data but never called `caution_check` (0 of 7
   questions); Qwen3-8B called it in 2 of 7. The page check still ran under every answer. The runs are in
-  `docs/agentic-runs/`, and five of them are on the site's Agents page.
+  `docs/agentic-runs/`, and five of them are on the site's Agents page, after the three hosted ones below.
 - One hosted model tried. On 21 December 2026 three questions and *Pide el expediente* ran live on Otari's default
   `alibaba/qwen3.8-flash`, for about $0.03: all passed the page check, in 41 to 77 seconds, after two fixes (a
   year given as a field name is now traced, with a test; `caution_check` now checks once instead of re-checking
-  its own draft until the 90 seconds ran out).
+  its own draft until the 90 seconds ran out). On 22 December 2026 the same three questions ran again on the live
+  site with no key, through the site's own router to the same model: all three passed the page check (19 of 19, 53
+  of 53 and 39 of 39 figures found in the data read), in 40 to 46 seconds
+  (`docs/agentic-runs/2026-12-22/`).
 - The chat interface comes from the runtime and is in English; the site and the agents' answers are in Spanish or
   English.
 - The network file, including the instructions, is public, as the spec intends.

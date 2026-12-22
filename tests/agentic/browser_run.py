@@ -38,6 +38,8 @@ out.mkdir(parents=True, exist_ok=True)
 SETUP = """(([router, model]) => {
   // The tab's model setup, as the settings panel applies it (runtime/byok.js). A local
   // llama-server needs no key; the runtime only needs a non-empty one.
+  // --router none: no setup at all, as a first-time visitor with no key (the site's own router, if it pays for one).
+  if (router === "none") return;
   try {
     sessionStorage.setItem("nsweb-byok-tab-key", "local-no-key");
     sessionStorage.setItem("nsweb-byok-router", router);
