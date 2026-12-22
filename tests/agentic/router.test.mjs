@@ -2,6 +2,7 @@
 // and a narrow door with one. No network: the provider is a stub.
 import assert from "node:assert/strict";
 import test from "node:test";
+import { LlmClient } from "../../site/runtime/llm.js";
 
 process.env.LLM_CALLS_PER_VISITOR_HOUR = "3";
 const { default: handler, reset } = await import("../../site/api/llm/chat/completions.js");
@@ -13,11 +14,23 @@ function call({ method = "POST", origin = "https://allimite.test", body = { mode
     status(c) { this.statusCode = c; return this; },
     send(t) { this.chunks.push(Buffer.from(String(t))); this.ended = true; return this; },
     write(c) { this.chunks.push(Buffer.from(c)); },
-    end() { this.ended = true; },
+    end(c) { if (c !== undefined) this.chunks.push(Buffer.from(c)); this.ended = true; },
     get text() { return Buffer.concat(this.chunks).toString("utf8"); },
   };
   const headers = { host: "allimite.test", "x-forwarded-for": ip, ...(origin ? { origin } : {}) };
   return handler({ method, headers, body }, res).then(() => res);
+}
+
+// Every "no" after the page's own request is accepted is a 200 chat reply, read by the
+// runtime's own stream parser as the assistant's answer, with no model name.
+async function saysInChat(res, pattern) {
+  assert.equal(res.statusCode, 200);
+  assert.match(res.headers["content-type"], /event-stream/);
+  const read = await LlmClient.prototype._readSse.call({}, new Response(res.text), null, null, null);
+  assert.match(read.content, pattern);
+  assert.equal(read.finishReason, "stop");
+  assert.equal(read.toolCalls.length, 0);
+  assert.equal(read.model, null);
 }
 
 test("without a key on the server the router is off, and says what the visitor can do", async () => {
@@ -28,7 +41,7 @@ test("without a key on the server the router is off, and says what the visitor c
   assert.match(res.text, /Add your own key/);
 });
 
-test("with a key: this site's pages only, one model, short answers, the stream passed on, and a limit per visitor", async () => {
+test("with a key: this site's pages only, one model, short answers, the stream passed on, a limit per visitor, and every no said in the chat", async () => {
   process.env.OTARI_API_KEY = "test-key";
   reset();
   const sent = [];
@@ -57,15 +70,28 @@ test("with a key: this site's pages only, one model, short answers, the stream p
 
     await call(); await call();
     const fourth = await call();
-    assert.equal(fourth.statusCode, 429);
-    assert.match(fourth.text, /this hour's limit/);
+    assert.equal(sent.length, 3, "the call over the limit never reached the provider");
+    await saysInChat(fourth, /this hour's limit/);
     assert.equal((await call({ ip: "5.6.7.8" })).statusCode, 200, "another visitor is not affected");
 
-    // The provider's error text never reaches the visitor.
+    // Out of credit: the provider's error text never reaches the visitor, and the page still gets a 200.
     globalThis.fetch = async () => new Response('{"error":"account acme-123 has no credit"}', { status: 402 });
     const down = await call({ ip: "9.9.9.9" });
-    assert.equal(down.statusCode, 502);
+    await saysInChat(down, /Add your own key/);
     assert.ok(!down.text.includes("acme-123"));
+
+    // The provider does not answer at all.
+    globalThis.fetch = async () => { throw new TypeError("fetch failed"); };
+    await saysInChat(await call({ ip: "9.9.9.8" }), /did not answer/);
+
+    // A conversation too long for the free demo.
+    const long = { stream: true, messages: [{ role: "user", content: "x".repeat(300_001) }] };
+    await saysInChat(await call({ ip: "9.9.9.7", body: long }), /too long/);
+
+    // A request that asked for no stream gets a JSON completion.
+    const plain = await call({ ip: "9.9.9.6", body: { stream: false, messages: [{ role: "user", content: "hi" }] } });
+    assert.equal(plain.statusCode, 200);
+    assert.match(JSON.parse(plain.text).choices[0].message.content, /did not answer/);
   } finally {
     globalThis.fetch = real;
     delete process.env.OTARI_API_KEY;

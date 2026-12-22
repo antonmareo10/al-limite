@@ -263,8 +263,10 @@ site's router (`site/api/llm/chat/completions.js`) to a small hosted model the s
 (`alibaba/qwen3.8-flash`, through Otari's EU endpoint), with the page data they read; the router does not log
 the conversation, only a provider's error if one happens. Its key is a Vercel environment variable, capped at $5 a month by the provider, for that one
 model only and with no provider-side tools. The function serves only this site's own pages (any other origin gets 403), forces
-the model and a 900-token reply, and stops at 1,500 calls a day and 60 per visitor an hour, counted in memory on
-each instance. With a key of the visitor's own, set in *AI model settings*, the calls go straight to the provider
+the model and a 900-token reply, and stops at 1,500 calls a day and 200 per visitor an hour, counted in memory on
+each instance. Past a limit, or with the provider out of credit, it still answers with status 200: a chat reply
+that asks for the visitor's own key, as the challenge's FAQ of 17 December allows (the conformance check counts a
+429 or 5xx from the page's router as a site down). With a key of the visitor's own, set in *AI model settings*, the calls go straight to the provider
 the visitor picks, the key stays in that browser, and nothing goes through any server of this project.
 
 ### The honesty check
