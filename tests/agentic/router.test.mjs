@@ -72,13 +72,18 @@ test("with a key: this site's pages only, one model, short answers, the stream p
   }
 });
 
-test("the published manifest does not point at the router until it is switched on", async () => {
+test("each published manifest points at its own router only when switched on, and that router is the same file", async () => {
   const { readFile } = await import("node:fs/promises");
-  const manifest = JSON.parse(await readFile(new URL("../../site/agent-manifest.json", import.meta.url), "utf8"));
-  if (manifest.llm_router.publisher_funded === true) {
-    assert.match(manifest.llm_router.base_url, /\/api\/llm$/);
-    assert.notEqual(manifest.llm_router.byok_router, manifest.llm_router.base_url);
-  } else {
-    assert.ok(!manifest.llm_router.base_url.includes("/api/llm"));
+  const router = await readFile(new URL("../../site/api/llm/chat/completions.js", import.meta.url));
+  for (const dir of ["site", "companion/pide-el-expediente"]) {
+    const manifest = JSON.parse(await readFile(new URL(`../../${dir}/agent-manifest.json`, import.meta.url), "utf8"));
+    if (manifest.llm_router.publisher_funded === true) {
+      assert.match(manifest.llm_router.base_url, /^https:\/\/[^/]+\/api\/llm$/, dir);
+      assert.notEqual(manifest.llm_router.byok_router, manifest.llm_router.base_url, dir);
+      const own = await readFile(new URL(`../../${dir}/api/llm/chat/completions.js`, import.meta.url));
+      assert.ok(own.equals(router), `${dir} serves a different router`);
+    } else {
+      assert.ok(!manifest.llm_router.base_url.includes("/api/llm"), dir);
+    }
   }
 });

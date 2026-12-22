@@ -13,7 +13,12 @@ to the site's own router (`site/api/llm/chat/completions.js`), which calls the m
 | Is the wall at 15,000 euros just a taste for round numbers? | 40 s | pass: 53 of 53 |
 | List the 5 most recent contracts of the Diputación Provincial de Ourense just under the limit, with their official links. | 43 s | pass: 39 of 39 |
 
-The Agents page shows these three first.
+`2026-12-22/otari-qwen3.8-flash-second-site-no-key/` is the second site, *Pide el expediente*, live and with no
+key, through its own copy of the router: asked to draft a request for the files of the Diputación Provincial de
+Ourense's contracts just under the limit, it loaded Al límite's network from its own origin after the consent card,
+read through Al límite's bridge and filled in the request with the five newest contracts (66 s).
+
+The Agents page shows these four first.
 
 ## 22 November 2026: small open models on a laptop
 
@@ -41,4 +46,4 @@ The `qwen3-4b-site-same-chat` run used an earlier page check that counted every 
 the check counts only what the tools returned for each answer, so figures repeated from an earlier answer are
 flagged too. The verdicts in that run (missing caveat) do not depend on that change.
 
-To rebuild the eight runs shown on the site's Agents page: `powershell -File tests/agentic/make_recorded.ps1`.
+To rebuild the nine runs shown on the site's Agents page: `powershell -File tests/agentic/make_recorded.ps1`.

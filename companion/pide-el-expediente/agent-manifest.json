@@ -22,9 +22,10 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://api.otari.ai/api/v1",
+    "base_url": "https://pide-el-expediente.vercel.app/api/llm",
     "mock": false,
-    "byok_router": "https://api.otari.ai/api/v1"
+    "byok_router": "https://api.otari.ai/api/v1",
+    "publisher_funded": true
   },
   "allowed_peers": [
     "https://al-limite-agent.vercel.app"

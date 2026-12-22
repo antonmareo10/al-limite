@@ -231,6 +231,112 @@
   },
   {
    "title": {
+    "en": "No key, from another site: Pide el expediente fills in the request",
+    "es": "Sin clave, desde otro sitio: Pide el expediente rellena la solicitud"
+   },
+   "question": "Draft a request for the files of the Diputación Provincial de Ourense's contracts just under the limit.",
+   "answer": "Listo — the letter is drafted on the page.\n\nBody: Presidencia de la Diputación Provincial de Ourense\nContracts listed (services and supplies, €14,000–15,000 band, amounts excl. taxes):\n\nSERV/MEN/2025000955 — 29/12/2025 — €14,100\nSERV/MEN/2025000938 — 17/12/2025 — €14,940\nSERV/MEN/2025000907 — 16/12/2025 — €14,525\nSERV/MEN/2025000908 — 10/12/2025 — €14,995\nSERV/MEN/2025000900 — 04/12/2025 — €14,500\n\nAsked for each: the need-justifying report, the expenditure approval, the invoice and the complete file.\n\nNext steps: add your own name, ID and contact address on the page (you can edit the letter too), then file it at the Diputación's own e-office / transparency portal. They must answer within one month, extendable by one more; silence counts as refusal, appealable to the transparency council.\n\nAl límite flags 192 such contracts in 2023–2025 and a bunching signal (about 4.2× the expected number for services/supplies, 6.5× for works). That is a reason to read the files — not proof of splitting or wrongdoing. Source: Al límite.\n\nThis page only drafts the letter; it sends nothing and is not legal advice.",
+   "seconds": 65.6,
+   "model": "alibaba/qwen3.8-flash (hosted, paid by the site)",
+   "date": "2026-12-22",
+   "where": {
+    "en": "Pide el expediente, live, with no key",
+    "es": "Pide el expediente, publicada, sin clave"
+   },
+   "steps": [
+    {
+     "agent": "request_helper",
+     "ms": 2945,
+     "site": "pide-el-expediente.vercel.app"
+    },
+    {
+     "agent": "al_limite_guide",
+     "ms": 2905,
+     "site": "al-limite-agent.vercel.app"
+    },
+    {
+     "agent": "al_limite_guide",
+     "tool": "website_look_up_body",
+     "args": "{\"query\": \"Diputación Provincial de Ourense\"}",
+     "ms": 541
+    },
+    {
+     "agent": "al_limite_guide",
+     "ms": 3106,
+     "site": "al-limite-agent.vercel.app"
+    },
+    {
+     "agent": "al_limite_guide",
+     "tool": "website_list_contracts_near_limit",
+     "args": "{\"id\": \"30493020087682\", \"limit\": 5}",
+     "ms": 755
+    },
+    {
+     "agent": "al_limite_guide",
+     "ms": 7726,
+     "site": "al-limite-agent.vercel.app"
+    },
+    {
+     "agent": "caution_check",
+     "ms": 7762,
+     "site": "al-limite-agent.vercel.app"
+    },
+    {
+     "agent": "caution_check",
+     "tool": "website_check_answer",
+     "args": "{\"question\": \"List the 5 newest contracts just under the limit of the Diputación Provincial de Ourense, with file number, date, amount and official link.\", \"…",
+     "ms": 1455
+    },
+    {
+     "agent": "caution_check",
+     "ms": 10455,
+     "site": "al-limite-agent.vercel.app"
+    },
+    {
+     "agent": "al_limite_guide",
+     "tool": "caution_check",
+     "args": "{\"request\": \"Question: List the 5 newest contracts just under the limit of the Diputación Provincial de Ourense, with file number, date, amount and official …",
+     "ms": 19682
+    },
+    {
+     "agent": "al_limite_guide",
+     "ms": 7272,
+     "site": "al-limite-agent.vercel.app"
+    },
+    {
+     "agent": "request_helper",
+     "tool": "al_limite_guide",
+     "args": "{\"request\": \"List the 5 newest contracts just under the limit of the Diputación Provincial de Ourense, with file number, date, amount and official link.\"}",
+     "ms": 43752
+    },
+    {
+     "agent": "request_helper",
+     "ms": 6923
+    },
+    {
+     "agent": "request_helper",
+     "tool": "website_fill_request",
+     "args": "{\"body\": \"Presidencia de la Diputación Provincial de Ourense\", \"items\": [\"necesidad\", \"gasto\", \"factura\", \"completo\"], \"files\": [{\"file_no\": \"SERV/MEN/202500…",
+     "ms": 1
+    },
+    {
+     "agent": "request_helper",
+     "ms": 2501
+    },
+    {
+     "agent": "request_helper",
+     "tool": "website_get_request",
+     "args": "{}",
+     "ms": 1
+    },
+    {
+     "agent": "request_helper",
+     "ms": 7750
+    }
+   ]
+  },
+  {
+   "title": {
     "en": "Both agents, checked twice",
     "es": "Los dos agentes, revisado dos veces"
    },

@@ -5,7 +5,7 @@
 This branch (`agentic-web`) is the entry to the Open Agentic Web Challenge.
 
 - Site: <https://al-limite-agent.vercel.app/>. The chat needs no key: the site pays for a small hosted model, within a daily limit. Recorded runs: <https://al-limite-agent.vercel.app/#/agentes/runs>
-- Second site, on another origin: <https://pide-el-expediente.vercel.app/>
+- Second site, on another origin: <https://pide-el-expediente.vercel.app/> (no key needed there either)
 - Video (1:47, captions): <https://youtu.be/aWZOPN1iYDk> · Devpost: <https://devpost.com/software/al-limite-agents>
 - Network file: `https://al-limite-agent.vercel.app/al_limite_guide.network.json` · MCP: `https://al-limite-agent.vercel.app/api/mcp`
 - What is new for the challenge, file by file: [Agents on the open agentic web](#agents-on-the-open-agentic-web). `npm test` runs 63 tests, 9 of them the specification's section 6 checks. The challenge's own checker passes on the live site (27 passed, 0 failed, 1 informational, 22 December 2026, with a real model answering through the site's router): [docs/conformance/](docs/conformance/).
@@ -255,7 +255,7 @@ what is new is listed here.
 | Agents page | `site/agentes.*.html`, `site/runs/recorded.json` | How the agents work, and recorded runs built from `docs/agentic-runs/` by `tests/agentic/make_recorded.ps1` |
 | Runtime | `site/runtime/` | nsdeploy's browser runtime as shipped by the skill at upstream commit `02f289a` (20 December 2026), byte for byte (`tools/agentify/runtime.sha256`) |
 | Example questions | `site/examples.js` | The one-click questions on the home page; a test looks up every body they name in the data |
-| Site-funded router | `site/api/llm/chat/completions.js` | The default router for visitors without a key (spec section 4, `publisher_funded`): only this site's pages, one model, short answers and a daily limit; the key stays on the server |
+| Site-funded router | `site/api/llm/chat/completions.js` (and the same file in `companion/pide-el-expediente/api/`; a test compares them) | The default router for visitors without a key (spec section 4, `publisher_funded`): only that site's pages, one model, short answers and a daily limit; the key stays on the server |
 | Publication | `agent-manifest.json`, `links.json`, `agent-mcp.json`, `.well-known/nsdeploy*.json`, `vercel.json` | Manifest with the default router (the site's own, paid by the site; a visitor's own key goes to hosted Otari) and a closed peer policy; CORS on the public files; CSP on the page and the sandbox worker |
 
 The agents run in the visitor's browser. Without a key of the visitor's own, their model calls go through the
@@ -347,7 +347,8 @@ router and fake web for the section 6 tests.
   year given as a field name is now traced, with a test; `caution_check` now checks once instead of re-checking
   its own draft until the 90 seconds ran out). On 22 December 2026 the same three questions ran again on the live
   site with no key, through the site's own router to the same model: all three passed the page check (19 of 19, 53
-  of 53 and 39 of 39 figures found in the data read), in 40 to 46 seconds
+  of 53 and 39 of 39 figures found in the data read), in 40 to 46 seconds, and *Pide el expediente*, with no key
+  and its own copy of the router, filled in the request for the Diputación Provincial de Ourense in 66 seconds
   (`docs/agentic-runs/2026-12-22/`).
 - The chat interface comes from the runtime and is in English; the site and the agents' answers are in Spanish or
   English.
