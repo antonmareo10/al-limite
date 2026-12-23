@@ -240,6 +240,8 @@ what is new is listed here.
 - **Second site, on another origin:** <https://pide-el-expediente.vercel.app/> drafts a request under Spain's
   transparency law to see the files of a body's contracts, and asks Al límite's network for them after the
   visitor agrees on a consent card (`companion/pide-el-expediente/`).
+  It also shares two public reads with every agent site through its own bridge: `get_filing_guide` (who can
+  ask, what to include, where to file, the one-month deadline) and `draft_request` (the letter, with placeholders).
 
 ### What runs where
 
